@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "영어 단어장",
+    "slug": "wordapp",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wordapp.vocabulary",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "발음 녹음을 위해 마이크 접근 권한이 필요합니다.",
+        "NSSpeechRecognitionUsageDescription": "음성 인식을 위해 권한이 필요합니다."
+      }
+    },
+    "android": {
+      "package": "com.wordapp.vocabulary",
+      "permissions": [
+        "RECORD_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "발음 녹음을 위해 마이크 접근 권한이 필요합니다."
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "scheme": "wordapp",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "1edee008-7825-4d79-8109-8d0452737e99"
+      }
+    },
+    "owner": "nogeun"
+  }
+}

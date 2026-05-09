@@ -1,0 +1,3271 @@
+{
+"version": 1,
+"words": [
+{
+"word": "analyze",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "분석하다",
+"englishMeaning": "to examine something carefully in order to understand its parts, causes, meaning, or structure",
+"exampleSentences": [
+{
+"english": "The researchers analyzed the survey results to identify major trends.",
+"korean": "연구자들은 주요 경향을 파악하기 위해 설문 결과를 분석하였다."
+},
+{
+"english": "We need to analyze the problem before suggesting a solution.",
+"korean": "해결책을 제안하기 전에 문제를 분석해야 한다."
+}
+]
+}
+],
+"forms": {
+"past": "analyzed",
+"pastParticiple": "analyzed",
+"presentParticiple": "analyzing",
+"noun": "analysis",
+"adjective": "analytical",
+"adverb": "analytically"
+},
+"formDetails": [
+{
+"formKey": "past",
+"koreanMeaning": "분석했다",
+"englishMeaning": "examined something carefully in the past",
+"exampleSentences": [
+{
+"english": "She analyzed the data last night.",
+"korean": "그녀는 어젯밤 데이터를 분석했다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "분석",
+"englishMeaning": "a careful examination of something",
+"exampleSentences": [
+{
+"english": "The report includes a detailed analysis of consumer behavior.",
+"korean": "그 보고서에는 소비자 행동에 대한 상세한 분석이 포함되어 있다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "분석적인",
+"englishMeaning": "relating to careful examination and logical thinking",
+"exampleSentences": [
+{
+"english": "An analytical approach helped him understand the issue clearly.",
+"korean": "분석적인 접근법은 그가 문제를 명확히 이해하는 데 도움이 되었다."
+}
+]
+}
+],
+"synonyms": [
+"examine",
+"study",
+"evaluate",
+"inspect",
+"interpret"
+],
+"notes": "Analyze는 단순히 보는 것이 아니라 자료나 현상을 쪼개어 원인, 구조, 의미를 파악한다는 느낌이다. Academic writing에서 analyze data, analyze results, analyze a problem처럼 자주 사용된다."
+},
+{
+"word": "significant",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "중요한, 상당한",
+"englishMeaning": "important, meaningful, or large enough to be noticed",
+"exampleSentences": [
+{
+"english": "The study found a significant relationship between sleep and memory.",
+"korean": "그 연구는 수면과 기억 사이의 중요한 관계를 발견하였다."
+},
+{
+"english": "There was a significant increase in sales this quarter.",
+"korean": "이번 분기에 매출이 상당히 증가하였다."
+}
+]
+}
+],
+"forms": {
+"noun": "significance",
+"adverb": "significantly"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "중요성, 의의",
+"englishMeaning": "the importance or meaning of something",
+"exampleSentences": [
+{
+"english": "The significance of this discovery cannot be ignored.",
+"korean": "이 발견의 중요성은 무시될 수 없다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "상당히, 의미 있게",
+"englishMeaning": "in an important, meaningful, or noticeable way",
+"exampleSentences": [
+{
+"english": "The new policy significantly reduced costs.",
+"korean": "새 정책은 비용을 상당히 줄였다."
+}
+]
+}
+],
+"synonyms": [
+"important",
+"meaningful",
+"substantial",
+"notable",
+"considerable"
+],
+"notes": "Significant는 '중요한'이라는 의미와 '상당한 정도의'라는 의미를 모두 가진다. 통계에서는 statistically significant처럼 우연이 아닐 가능성이 높은 결과를 의미한다."
+},
+{
+"word": "evidence",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "증거",
+"englishMeaning": "facts, information, or signs that show whether something is true or exists",
+"exampleSentences": [
+{
+"english": "The scientist presented evidence to support her theory.",
+"korean": "그 과학자는 자신의 이론을 뒷받침하기 위해 증거를 제시하였다."
+},
+{
+"english": "There is strong evidence that regular exercise improves health.",
+"korean": "규칙적인 운동이 건강을 향상시킨다는 강력한 증거가 있다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "증명하다, 보여주다",
+"englishMeaning": "to show or prove that something exists or is true",
+"exampleSentences": [
+{
+"english": "The results evidence a clear change in public opinion.",
+"korean": "그 결과는 여론의 뚜렷한 변화를 보여준다."
+}
+]
+}
+],
+"forms": {
+"past": "evidenced",
+"pastParticiple": "evidenced",
+"presentParticiple": "evidencing",
+"adjective": "evident",
+"adverb": "evidently"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "명백한",
+"englishMeaning": "clear and easy to see or understand",
+"exampleSentences": [
+{
+"english": "It was evident that the team needed more time.",
+"korean": "그 팀에 더 많은 시간이 필요하다는 것은 명백했다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "명백히, 분명히",
+"englishMeaning": "clearly or obviously",
+"exampleSentences": [
+{
+"english": "She was evidently surprised by the announcement.",
+"korean": "그녀는 발표에 분명히 놀란 듯했다."
+}
+]
+}
+],
+"synonyms": [
+"proof",
+"support",
+"confirmation",
+"indication",
+"data"
+],
+"notes": "Evidence는 보통 불가산명사로 쓰인다. 여러 증거를 말할 때 evidences보다 pieces of evidence를 쓰는 것이 자연스럽다."
+},
+{
+"word": "indicate",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "나타내다, 보여주다, 가리키다",
+"englishMeaning": "to show, suggest, or point out something",
+"exampleSentences": [
+{
+"english": "The data indicate that the program was effective.",
+"korean": "그 데이터는 프로그램이 효과적이었음을 보여준다."
+},
+{
+"english": "Dark clouds often indicate that rain is coming.",
+"korean": "먹구름은 종종 비가 올 것임을 나타낸다."
+}
+]
+}
+],
+"forms": {
+"past": "indicated",
+"pastParticiple": "indicated",
+"presentParticiple": "indicating",
+"noun": "indication",
+"adjective": "indicative"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "표시, 징후",
+"englishMeaning": "a sign that something exists, is true, or is likely to happen",
+"exampleSentences": [
+{
+"english": "A rise in temperature may be an indication of illness.",
+"korean": "체온 상승은 질병의 징후일 수 있다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "나타내는, 시사하는",
+"englishMeaning": "showing or suggesting something",
+"exampleSentences": [
+{
+"english": "These responses are indicative of growing concern.",
+"korean": "이러한 반응은 우려가 커지고 있음을 시사한다."
+}
+]
+}
+],
+"synonyms": [
+"show",
+"suggest",
+"point out",
+"signal",
+"demonstrate"
+],
+"notes": "Indicate는 직접적으로 증명한다기보다 자료나 현상이 어떤 사실을 '시사한다'는 뉘앙스가 강하다. 논문에서는 results indicate that 형태로 자주 쓰인다."
+},
+{
+"word": "assume",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "가정하다, 추정하다",
+"englishMeaning": "to believe something is true without having complete proof",
+"exampleSentences": [
+{
+"english": "We cannot assume that all users have the same needs.",
+"korean": "모든 사용자가 같은 요구를 가진다고 가정할 수는 없다."
+},
+{
+"english": "The model assumes that the temperature remains constant.",
+"korean": "그 모델은 온도가 일정하게 유지된다고 가정한다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "맡다, 취하다",
+"englishMeaning": "to take responsibility, control, or a particular role",
+"exampleSentences": [
+{
+"english": "She assumed responsibility for the project.",
+"korean": "그녀는 그 프로젝트에 대한 책임을 맡았다."
+}
+]
+}
+],
+"forms": {
+"past": "assumed",
+"pastParticiple": "assumed",
+"presentParticiple": "assuming",
+"noun": "assumption",
+"adjective": "assumable"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "가정, 추정",
+"englishMeaning": "something accepted as true without complete proof",
+"exampleSentences": [
+{
+"english": "The conclusion is based on a reasonable assumption.",
+"korean": "그 결론은 합리적인 가정에 근거한다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "가정하면서",
+"englishMeaning": "accepting something as true for the purpose of reasoning",
+"exampleSentences": [
+{
+"english": "Assuming the results are accurate, the theory needs revision.",
+"korean": "결과가 정확하다고 가정하면 그 이론은 수정이 필요하다."
+}
+]
+}
+],
+"synonyms": [
+"suppose",
+"presume",
+"believe",
+"accept",
+"take on"
+],
+"notes": "Assume은 근거가 완전하지 않은 상태에서 임시로 사실이라고 보는 의미이다. Take responsibility와 함께 쓰이면 '책임을 맡다'라는 뜻도 된다."
+},
+{
+"word": "concept",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "개념",
+"englishMeaning": "an idea or general understanding of something",
+"exampleSentences": [
+{
+"english": "The concept of sustainability is important in modern design.",
+"korean": "지속가능성이라는 개념은 현대 디자인에서 중요하다."
+},
+{
+"english": "This book explains complex concepts in simple language.",
+"korean": "이 책은 복잡한 개념을 쉬운 언어로 설명한다."
+}
+]
+}
+],
+"forms": {
+"adjective": "conceptual",
+"adverb": "conceptually",
+"plural": "concepts"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "개념들",
+"englishMeaning": "multiple ideas or general understandings",
+"exampleSentences": [
+{
+"english": "Students must understand the basic concepts before solving problems.",
+"korean": "학생들은 문제를 풀기 전에 기본 개념들을 이해해야 한다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "개념적인",
+"englishMeaning": "related to ideas rather than practical details",
+"exampleSentences": [
+{
+"english": "The designer created a conceptual model of the space.",
+"korean": "디자이너는 그 공간의 개념적인 모형을 만들었다."
+}
+]
+}
+],
+"synonyms": [
+"idea",
+"notion",
+"principle",
+"thought",
+"framework"
+],
+"notes": "Concept는 구체적인 물건보다 머릿속에서 이해되는 아이디어나 원리를 뜻한다. Design concept, key concept, basic concept처럼 자주 쓰인다."
+},
+{
+"word": "theory",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "이론",
+"englishMeaning": "a system of ideas used to explain facts, events, or principles",
+"exampleSentences": [
+{
+"english": "The theory explains why people behave differently in groups.",
+"korean": "그 이론은 사람들이 집단 안에서 다르게 행동하는 이유를 설명한다."
+},
+{
+"english": "Her argument is based on social learning theory.",
+"korean": "그녀의 주장은 사회학습 이론에 기반한다."
+}
+]
+}
+],
+"forms": {
+"adjective": "theoretical",
+"adverb": "theoretically",
+"plural": "theories"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "이론들",
+"englishMeaning": "multiple systems of ideas used to explain something",
+"exampleSentences": [
+{
+"english": "Several theories have been proposed to explain the phenomenon.",
+"korean": "그 현상을 설명하기 위해 여러 이론들이 제안되었다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "이론적인",
+"englishMeaning": "related to theory rather than practical application",
+"exampleSentences": [
+{
+"english": "The course covers both theoretical and practical issues.",
+"korean": "그 수업은 이론적 문제와 실제적 문제를 모두 다룬다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "이론적으로",
+"englishMeaning": "according to theory",
+"exampleSentences": [
+{
+"english": "Theoretically, the system should work under these conditions.",
+"korean": "이론적으로 그 시스템은 이러한 조건에서 작동해야 한다."
+}
+]
+}
+],
+"synonyms": [
+"explanation",
+"principle",
+"model",
+"hypothesis",
+"framework"
+],
+"notes": "Theory는 일상에서는 '추측'처럼 쓰이기도 하지만 학술적으로는 현상을 설명하는 체계적인 원리나 모델을 의미한다."
+},
+{
+"word": "factor",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "요인, 요소",
+"englishMeaning": "one of the things that affects or contributes to a result",
+"exampleSentences": [
+{
+"english": "Cost is an important factor in the decision.",
+"korean": "비용은 그 결정에서 중요한 요인이다."
+},
+{
+"english": "Several factors influence student performance.",
+"korean": "여러 요인이 학생들의 성과에 영향을 미친다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "고려하다, 계산에 넣다",
+"englishMeaning": "to include something as a relevant element in a calculation or decision",
+"exampleSentences": [
+{
+"english": "We must factor travel time into the schedule.",
+"korean": "우리는 이동 시간을 일정에 고려해야 한다."
+}
+]
+}
+],
+"forms": {
+"past": "factored",
+"pastParticiple": "factored",
+"presentParticiple": "factoring",
+"plural": "factors"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "요인들",
+"englishMeaning": "multiple elements that affect a result",
+"exampleSentences": [
+{
+"english": "Environmental factors can affect health outcomes.",
+"korean": "환경적 요인들은 건강 결과에 영향을 미칠 수 있다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "고려하는",
+"englishMeaning": "including something as part of a decision or calculation",
+"exampleSentences": [
+{
+"english": "Factoring in the delay, the project will finish next week.",
+"korean": "지연을 고려하면 그 프로젝트는 다음 주에 끝날 것이다."
+}
+]
+}
+],
+"synonyms": [
+"element",
+"cause",
+"condition",
+"variable",
+"component"
+],
+"notes": "Factor는 결과에 영향을 미치는 하나의 요소를 뜻한다. Important factor, key factor, risk factor처럼 자주 쓰인다."
+},
+{
+"word": "process",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "과정, 절차",
+"englishMeaning": "a series of actions or steps taken to achieve a result",
+"exampleSentences": [
+{
+"english": "Learning a language is a long process.",
+"korean": "언어를 배우는 것은 긴 과정이다."
+},
+{
+"english": "The company improved its hiring process.",
+"korean": "그 회사는 채용 절차를 개선하였다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "처리하다, 가공하다",
+"englishMeaning": "to handle, prepare, or transform information, materials, or documents",
+"exampleSentences": [
+{
+"english": "The system processes large amounts of data every day.",
+"korean": "그 시스템은 매일 많은 양의 데이터를 처리한다."
+}
+]
+}
+],
+"forms": {
+"past": "processed",
+"pastParticiple": "processed",
+"presentParticiple": "processing",
+"plural": "processes"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "과정들, 절차들",
+"englishMeaning": "multiple series of actions or procedures",
+"exampleSentences": [
+{
+"english": "Different processes are used for different materials.",
+"korean": "서로 다른 재료에는 서로 다른 공정들이 사용된다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "처리, 처리하는 중",
+"englishMeaning": "the act of handling or transforming information or materials",
+"exampleSentences": [
+{
+"english": "Data processing requires accuracy and speed.",
+"korean": "데이터 처리는 정확성과 속도를 요구한다."
+}
+]
+}
+],
+"synonyms": [
+"procedure",
+"method",
+"operation",
+"sequence",
+"system"
+],
+"notes": "명사 process는 '과정'이고 동사 process는 '처리하다'이다. 발음도 명사와 동사에서 강세가 약간 다르게 들릴 수 있다."
+},
+{
+"word": "require",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "요구하다, 필요로 하다",
+"englishMeaning": "to need something or make something necessary",
+"exampleSentences": [
+{
+"english": "This task requires careful attention.",
+"korean": "이 작업은 세심한 주의를 필요로 한다."
+},
+{
+"english": "The job requires strong communication skills.",
+"korean": "그 직무는 뛰어난 의사소통 능력을 요구한다."
+}
+]
+}
+],
+"forms": {
+"past": "required",
+"pastParticiple": "required",
+"presentParticiple": "requiring",
+"noun": "requirement",
+"adjective": "required"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "요건, 요구 사항",
+"englishMeaning": "something that is needed or demanded",
+"exampleSentences": [
+{
+"english": "A portfolio is one of the application requirements.",
+"korean": "포트폴리오는 지원 요건 중 하나이다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "필수의, 요구되는",
+"englishMeaning": "necessary or officially needed",
+"exampleSentences": [
+{
+"english": "Please submit all required documents by Friday.",
+"korean": "금요일까지 모든 필수 서류를 제출해 주세요."
+}
+]
+}
+],
+"synonyms": [
+"need",
+"demand",
+"necessitate",
+"call for",
+"involve"
+],
+"notes": "Require는 공식적이고 객관적인 필요를 나타낼 때 자주 쓰인다. Need보다 격식 있는 느낌이 있다."
+},
+{
+"word": "establish",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "설립하다, 확립하다",
+"englishMeaning": "to create, start, or make something accepted and recognized",
+"exampleSentences": [
+{
+"english": "The organization was established in 1995.",
+"korean": "그 조직은 1995년에 설립되었다."
+},
+{
+"english": "The study established a clear link between stress and sleep quality.",
+"korean": "그 연구는 스트레스와 수면의 질 사이의 명확한 관련성을 확립하였다."
+}
+]
+}
+],
+"forms": {
+"past": "established",
+"pastParticiple": "established",
+"presentParticiple": "establishing",
+"noun": "establishment",
+"adjective": "established"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "설립, 확립, 기관",
+"englishMeaning": "the act of starting something or an organization itself",
+"exampleSentences": [
+{
+"english": "The establishment of new rules improved safety.",
+"korean": "새로운 규칙의 확립은 안전성을 향상시켰다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "확립된, 인정받는",
+"englishMeaning": "well known, accepted, or officially created",
+"exampleSentences": [
+{
+"english": "She is an established expert in the field.",
+"korean": "그녀는 그 분야에서 인정받는 전문가이다."
+}
+]
+}
+],
+"synonyms": [
+"found",
+"create",
+"set up",
+"confirm",
+"prove"
+],
+"notes": "Establish는 회사를 '설립하다'뿐 아니라 관계, 사실, 기준을 '확립하다'라는 의미로도 많이 사용된다."
+},
+{
+"word": "occur",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "발생하다, 일어나다",
+"englishMeaning": "to happen or take place",
+"exampleSentences": [
+{
+"english": "The accident occurred late at night.",
+"korean": "그 사고는 늦은 밤에 발생하였다."
+},
+{
+"english": "Changes in temperature occur throughout the day.",
+"korean": "하루 동안 온도 변화가 발생한다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "떠오르다",
+"englishMeaning": "to come into someone's mind",
+"exampleSentences": [
+{
+"english": "It occurred to me that we had forgotten an important detail.",
+"korean": "우리가 중요한 세부 사항을 잊었다는 생각이 떠올랐다."
+}
+]
+}
+],
+"forms": {
+"past": "occurred",
+"pastParticiple": "occurred",
+"presentParticiple": "occurring",
+"noun": "occurrence"
+},
+"formDetails": [
+{
+"formKey": "past",
+"koreanMeaning": "발생했다",
+"englishMeaning": "happened or took place in the past",
+"exampleSentences": [
+{
+"english": "The error occurred during installation.",
+"korean": "그 오류는 설치 중에 발생했다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "발생, 사건",
+"englishMeaning": "an event or the fact of something happening",
+"exampleSentences": [
+{
+"english": "Such occurrences are rare in this region.",
+"korean": "그러한 발생은 이 지역에서 드물다."
+}
+]
+}
+],
+"synonyms": [
+"happen",
+"take place",
+"arise",
+"come about",
+"emerge"
+],
+"notes": "Occur는 happen보다 격식 있는 표현이다. '생각이 떠오르다'는 It occurs to me that 구조로 많이 쓴다."
+},
+{
+"word": "affect",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "영향을 미치다",
+"englishMeaning": "to influence or change someone or something",
+"exampleSentences": [
+{
+"english": "Lighting can affect people's mood and concentration.",
+"korean": "조명은 사람들의 기분과 집중력에 영향을 미칠 수 있다."
+},
+{
+"english": "Economic conditions affect consumer behavior.",
+"korean": "경제 상황은 소비자 행동에 영향을 미친다."
+}
+]
+}
+],
+"forms": {
+"past": "affected",
+"pastParticiple": "affected",
+"presentParticiple": "affecting",
+"noun": "effect",
+"adjective": "affected"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "영향, 효과",
+"englishMeaning": "a result or influence caused by something",
+"exampleSentences": [
+{
+"english": "The new rule had a positive effect on productivity.",
+"korean": "새 규칙은 생산성에 긍정적인 영향을 미쳤다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "영향을 받은",
+"englishMeaning": "changed or influenced by something",
+"exampleSentences": [
+{
+"english": "The affected areas received emergency support.",
+"korean": "영향을 받은 지역들은 긴급 지원을 받았다."
+}
+]
+}
+],
+"synonyms": [
+"influence",
+"impact",
+"change",
+"shape",
+"alter"
+],
+"notes": "Affect는 주로 동사이고 effect는 주로 명사이다. affect people은 '사람들에게 영향을 미치다', effect on people은 '사람들에게 미치는 영향'이다."
+},
+{
+"word": "benefit",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "이익, 혜택",
+"englishMeaning": "an advantage, positive effect, or helpful result",
+"exampleSentences": [
+{
+"english": "Regular exercise has many health benefits.",
+"korean": "규칙적인 운동은 많은 건강상 이점을 가진다."
+},
+{
+"english": "One benefit of online learning is flexibility.",
+"korean": "온라인 학습의 한 가지 장점은 유연성이다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "이익을 얻다, 도움이 되다",
+"englishMeaning": "to receive an advantage or to help someone",
+"exampleSentences": [
+{
+"english": "Students benefit from clear feedback.",
+"korean": "학생들은 명확한 피드백으로부터 도움을 얻는다."
+}
+]
+}
+],
+"forms": {
+"past": "benefited",
+"pastParticiple": "benefited",
+"presentParticiple": "benefiting",
+"adjective": "beneficial",
+"adverb": "beneficially",
+"plural": "benefits"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "유익한",
+"englishMeaning": "helpful or producing good results",
+"exampleSentences": [
+{
+"english": "A balanced diet is beneficial for long-term health.",
+"korean": "균형 잡힌 식단은 장기적인 건강에 유익하다."
+}
+]
+},
+{
+"formKey": "plural",
+"koreanMeaning": "혜택들, 이점들",
+"englishMeaning": "multiple advantages or positive results",
+"exampleSentences": [
+{
+"english": "The benefits of the program were clearly explained.",
+"korean": "그 프로그램의 혜택들이 명확히 설명되었다."
+}
+]
+}
+],
+"synonyms": [
+"advantage",
+"gain",
+"profit",
+"help",
+"value"
+],
+"notes": "Benefit은 명사와 동사 모두 자주 쓰인다. benefit from은 '~로부터 이익을 얻다', be beneficial to는 '~에 유익하다'라는 뜻이다."
+},
+{
+"word": "environment",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "환경",
+"englishMeaning": "the conditions, surroundings, or natural world in which people, animals, or things exist",
+"exampleSentences": [
+{
+"english": "A quiet environment helps students focus.",
+"korean": "조용한 환경은 학생들이 집중하는 데 도움이 된다."
+},
+{
+"english": "The project aims to protect the natural environment.",
+"korean": "그 프로젝트는 자연환경을 보호하는 것을 목표로 한다."
+}
+]
+}
+],
+"forms": {
+"adjective": "environmental",
+"adverb": "environmentally",
+"plural": "environments"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "환경의, 환경과 관련된",
+"englishMeaning": "related to the environment",
+"exampleSentences": [
+{
+"english": "The company introduced new environmental policies.",
+"korean": "그 회사는 새로운 환경 정책을 도입하였다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "환경적으로",
+"englishMeaning": "in a way related to the environment",
+"exampleSentences": [
+{
+"english": "The product is environmentally friendly.",
+"korean": "그 제품은 환경적으로 친화적이다."
+}
+]
+}
+],
+"synonyms": [
+"surroundings",
+"setting",
+"conditions",
+"context",
+"habitat"
+],
+"notes": "Environment는 자연환경뿐 아니라 학습 환경, 작업 환경, 디지털 환경처럼 어떤 활동이 이루어지는 조건과 분위기도 의미한다."
+},
+{
+"word": "resource",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "자원, 자료",
+"englishMeaning": "something such as money, materials, time, information, or skills that can be used to achieve a goal",
+"exampleSentences": [
+{
+"english": "The library provides useful resources for research.",
+"korean": "도서관은 연구에 유용한 자료를 제공한다."
+},
+{
+"english": "Water is one of the most important natural resources.",
+"korean": "물은 가장 중요한 자연 자원 중 하나이다."
+}
+]
+}
+],
+"forms": {
+"adjective": "resourceful",
+"adverb": "resourcefully",
+"plural": "resources"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "자원들, 자료들",
+"englishMeaning": "multiple useful materials, sources, or assets",
+"exampleSentences": [
+{
+"english": "The team lacked the resources needed to complete the project.",
+"korean": "그 팀은 프로젝트를 완료하는 데 필요한 자원이 부족했다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "자원이 풍부한, 문제 해결 능력이 있는",
+"englishMeaning": "able to find clever ways to solve problems",
+"exampleSentences": [
+{
+"english": "She is resourceful and can work well under pressure.",
+"korean": "그녀는 문제 해결 능력이 뛰어나고 압박 속에서도 일을 잘한다."
+}
+]
+}
+],
+"synonyms": [
+"asset",
+"supply",
+"material",
+"source",
+"means"
+],
+"notes": "Resource는 물리적 자원뿐 아니라 시간, 인력, 정보, 기술까지 포함할 수 있다. Human resources는 인사 또는 인적 자원을 의미한다."
+},
+{
+"word": "function",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "기능, 역할",
+"englishMeaning": "the purpose or role that something has",
+"exampleSentences": [
+{
+"english": "The main function of the app is vocabulary review.",
+"korean": "그 앱의 주요 기능은 단어 복습이다."
+},
+{
+"english": "Each room has a different function.",
+"korean": "각 방은 서로 다른 기능을 가진다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "기능하다, 작동하다",
+"englishMeaning": "to work or operate in a particular way",
+"exampleSentences": [
+{
+"english": "The system functions well under normal conditions.",
+"korean": "그 시스템은 정상 조건에서 잘 작동한다."
+}
+]
+}
+],
+"forms": {
+"past": "functioned",
+"pastParticiple": "functioned",
+"presentParticiple": "functioning",
+"adjective": "functional",
+"adverb": "functionally",
+"plural": "functions"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "기능적인, 실용적인",
+"englishMeaning": "designed to be useful and work effectively",
+"exampleSentences": [
+{
+"english": "The room is both beautiful and functional.",
+"korean": "그 방은 아름답고 기능적이다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "작동하는",
+"englishMeaning": "working or operating",
+"exampleSentences": [
+{
+"english": "The device is still functioning after ten years.",
+"korean": "그 장치는 10년이 지난 후에도 여전히 작동하고 있다."
+}
+]
+}
+],
+"synonyms": [
+"purpose",
+"role",
+"operation",
+"use",
+"work"
+],
+"notes": "Function은 '기능'이라는 명사와 '작동하다'라는 동사로 모두 쓰인다. Functional은 디자인, 공간, 제품 설명에서 '실용적인'이라는 뜻으로 자주 쓰인다."
+},
+{
+"word": "structure",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "구조",
+"englishMeaning": "the way parts of something are arranged or organized",
+"exampleSentences": [
+{
+"english": "The structure of the essay is clear and logical.",
+"korean": "그 에세이의 구조는 명확하고 논리적이다."
+},
+{
+"english": "The building has a steel structure.",
+"korean": "그 건물은 철골 구조를 가지고 있다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "구성하다, 구조화하다",
+"englishMeaning": "to arrange or organize something in a particular way",
+"exampleSentences": [
+{
+"english": "The course is structured around weekly projects.",
+"korean": "그 수업은 주간 프로젝트를 중심으로 구성되어 있다."
+}
+]
+}
+],
+"forms": {
+"past": "structured",
+"pastParticiple": "structured",
+"presentParticiple": "structuring",
+"adjective": "structural",
+"adverb": "structurally",
+"plural": "structures"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "구조적인",
+"englishMeaning": "related to the structure of something",
+"exampleSentences": [
+{
+"english": "The engineer found a structural problem in the wall.",
+"korean": "엔지니어는 벽에서 구조적인 문제를 발견하였다."
+}
+]
+},
+{
+"formKey": "pastParticiple",
+"koreanMeaning": "구조화된",
+"englishMeaning": "organized in a clear or planned way",
+"exampleSentences": [
+{
+"english": "A structured plan makes the work easier.",
+"korean": "구조화된 계획은 작업을 더 쉽게 만든다."
+}
+]
+}
+],
+"synonyms": [
+"framework",
+"organization",
+"arrangement",
+"system",
+"construction"
+],
+"notes": "Structure는 건축 구조뿐 아니라 글, 조직, 데이터, 사고의 구성 방식에도 사용할 수 있다."
+},
+{
+"word": "method",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "방법, 방식",
+"englishMeaning": "a planned way of doing something",
+"exampleSentences": [
+{
+"english": "This method is useful for solving complex problems.",
+"korean": "이 방법은 복잡한 문제를 해결하는 데 유용하다."
+},
+{
+"english": "The researcher explained the method used in the experiment.",
+"korean": "연구자는 실험에 사용된 방법을 설명하였다."
+}
+]
+}
+],
+"forms": {
+"adjective": "methodical",
+"adverb": "methodically",
+"plural": "methods"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "방법들",
+"englishMeaning": "multiple ways of doing something",
+"exampleSentences": [
+{
+"english": "Different teaching methods work for different students.",
+"korean": "서로 다른 교수 방법은 서로 다른 학생들에게 효과가 있다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "체계적인",
+"englishMeaning": "done in a careful, organized, and systematic way",
+"exampleSentences": [
+{
+"english": "He took a methodical approach to the task.",
+"korean": "그는 그 과제에 체계적인 접근을 취했다."
+}
+]
+}
+],
+"synonyms": [
+"way",
+"approach",
+"technique",
+"procedure",
+"system"
+],
+"notes": "Method는 구체적이고 체계적인 방법을 뜻한다. Research method, teaching method, design method처럼 학술적 맥락에서 매우 자주 쓰인다."
+},
+{
+"word": "approach",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "접근법, 방식",
+"englishMeaning": "a way of dealing with a problem, task, or situation",
+"exampleSentences": [
+{
+"english": "The teacher used a new approach to language learning.",
+"korean": "그 교사는 언어 학습에 새로운 접근법을 사용하였다."
+},
+{
+"english": "A practical approach is needed to solve this issue.",
+"korean": "이 문제를 해결하기 위해 실용적인 접근법이 필요하다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "접근하다, 다가가다",
+"englishMeaning": "to move closer to something or begin to deal with something",
+"exampleSentences": [
+{
+"english": "We should approach the problem from a different angle.",
+"korean": "우리는 그 문제에 다른 관점에서 접근해야 한다."
+}
+]
+}
+],
+"forms": {
+"past": "approached",
+"pastParticiple": "approached",
+"presentParticiple": "approaching",
+"plural": "approaches"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "접근법들",
+"englishMeaning": "multiple ways of dealing with something",
+"exampleSentences": [
+{
+"english": "The article compares traditional and modern approaches.",
+"korean": "그 글은 전통적 접근법과 현대적 접근법을 비교한다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "다가오는, 접근하는",
+"englishMeaning": "moving closer or beginning to deal with something",
+"exampleSentences": [
+{
+"english": "The deadline is approaching quickly.",
+"korean": "마감일이 빠르게 다가오고 있다."
+}
+]
+}
+],
+"synonyms": [
+"method",
+"way",
+"strategy",
+"technique",
+"move toward"
+],
+"notes": "Approach는 method보다 넓은 의미의 방향성이나 태도를 포함한다. Approach a problem은 '문제에 접근하다'라는 자연스러운 표현이다."
+},
+{
+"word": "research",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "연구, 조사",
+"englishMeaning": "careful study of a subject in order to discover new facts or information",
+"exampleSentences": [
+{
+"english": "The research focuses on lighting design in residential spaces.",
+"korean": "그 연구는 주거 공간의 조명 설계에 초점을 둔다."
+},
+{
+"english": "More research is needed to confirm the results.",
+"korean": "결과를 확인하기 위해 더 많은 연구가 필요하다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "연구하다, 조사하다",
+"englishMeaning": "to study a subject carefully in order to discover information",
+"exampleSentences": [
+{
+"english": "She researched the history of urban public spaces.",
+"korean": "그녀는 도시 공공 공간의 역사를 연구하였다."
+}
+]
+}
+],
+"forms": {
+"past": "researched",
+"pastParticiple": "researched",
+"presentParticiple": "researching",
+"noun": "researcher"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "연구자",
+"englishMeaning": "a person who studies a subject carefully",
+"exampleSentences": [
+{
+"english": "The researcher collected data from 200 participants.",
+"korean": "그 연구자는 200명의 참가자로부터 데이터를 수집하였다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "연구하는",
+"englishMeaning": "studying a subject carefully",
+"exampleSentences": [
+{
+"english": "They are researching new methods of energy saving.",
+"korean": "그들은 에너지 절약의 새로운 방법을 연구하고 있다."
+}
+]
+}
+],
+"synonyms": [
+"study",
+"investigation",
+"inquiry",
+"analysis",
+"examination"
+],
+"notes": "Research는 일반적으로 불가산명사로 많이 쓰인다. A research보다는 a study, a research project, research처럼 쓰는 것이 자연스럽다."
+},
+{
+"word": "consequence",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "결과, 영향",
+"englishMeaning": "a result or effect of an action, decision, or event",
+"exampleSentences": [
+{
+"english": "Poor planning can have serious consequences.",
+"korean": "부실한 계획은 심각한 결과를 초래할 수 있다."
+},
+{
+"english": "The consequences of climate change are becoming more visible.",
+"korean": "기후 변화의 결과가 점점 더 뚜렷해지고 있다."
+}
+]
+}
+],
+"forms": {
+"adjective": "consequent",
+"adverb": "consequently",
+"plural": "consequences"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "결과들",
+"englishMeaning": "multiple results or effects",
+"exampleSentences": [
+{
+"english": "The decision had unexpected consequences.",
+"korean": "그 결정은 예상치 못한 결과들을 가져왔다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "결과적으로, 따라서",
+"englishMeaning": "as a result",
+"exampleSentences": [
+{
+"english": "The system failed; consequently, the data were lost.",
+"korean": "시스템이 고장 났고 결과적으로 데이터가 손실되었다."
+}
+]
+}
+],
+"synonyms": [
+"result",
+"outcome",
+"effect",
+"impact",
+"aftermath"
+],
+"notes": "Consequence는 특히 어떤 행동이나 결정 뒤에 따라오는 결과를 말한다. Negative consequence처럼 부정적인 뉘앙스로 자주 쓰인다."
+},
+{
+"word": "influence",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "영향",
+"englishMeaning": "the power to affect someone or something",
+"exampleSentences": [
+{
+"english": "Parents have a strong influence on children's habits.",
+"korean": "부모는 아이들의 습관에 강한 영향을 미친다."
+},
+{
+"english": "The designer's work shows the influence of traditional architecture.",
+"korean": "그 디자이너의 작업은 전통 건축의 영향을 보여준다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "영향을 미치다",
+"englishMeaning": "to affect the way someone thinks, behaves, or develops",
+"exampleSentences": [
+{
+"english": "Lighting conditions can influence how people perceive a space.",
+"korean": "조명 조건은 사람들이 공간을 인식하는 방식에 영향을 미칠 수 있다."
+}
+]
+}
+],
+"forms": {
+"past": "influenced",
+"pastParticiple": "influenced",
+"presentParticiple": "influencing",
+"adjective": "influential",
+"adverb": "influentially"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "영향력 있는",
+"englishMeaning": "having the power to affect people or events",
+"exampleSentences": [
+{
+"english": "She became an influential figure in modern design.",
+"korean": "그녀는 현대 디자인에서 영향력 있는 인물이 되었다."
+}
+]
+},
+{
+"formKey": "pastParticiple",
+"koreanMeaning": "영향을 받은",
+"englishMeaning": "affected by something or someone",
+"exampleSentences": [
+{
+"english": "The project was influenced by local culture.",
+"korean": "그 프로젝트는 지역 문화의 영향을 받았다."
+}
+]
+}
+],
+"synonyms": [
+"impact",
+"effect",
+"affect",
+"shape",
+"power"
+],
+"notes": "Influence는 affect보다 사람의 생각, 행동, 취향, 발전 방향에 영향을 주는 느낌이 강하다."
+},
+{
+"word": "respond",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "반응하다, 응답하다",
+"englishMeaning": "to answer, react, or behave in response to something",
+"exampleSentences": [
+{
+"english": "The company responded quickly to customer complaints.",
+"korean": "그 회사는 고객 불만에 빠르게 대응하였다."
+},
+{
+"english": "People respond differently to the same environment.",
+"korean": "사람들은 같은 환경에도 다르게 반응한다."
+}
+]
+}
+],
+"forms": {
+"past": "responded",
+"pastParticiple": "responded",
+"presentParticiple": "responding",
+"noun": "response",
+"adjective": "responsive",
+"adverb": "responsively"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "응답, 반응",
+"englishMeaning": "an answer or reaction",
+"exampleSentences": [
+{
+"english": "The response to the new policy was generally positive.",
+"korean": "새 정책에 대한 반응은 대체로 긍정적이었다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "반응이 빠른, 즉각 대응하는",
+"englishMeaning": "reacting quickly and positively",
+"exampleSentences": [
+{
+"english": "A responsive website works well on different devices.",
+"korean": "반응형 웹사이트는 다양한 기기에서 잘 작동한다."
+}
+]
+}
+],
+"synonyms": [
+"answer",
+"reply",
+"react",
+"address",
+"return"
+],
+"notes": "Respond to는 '~에 반응하다/응답하다'라는 뜻이다. Reply보다 더 넓은 의미로 행동이나 감정적 반응에도 사용할 수 있다."
+},
+{
+"word": "specific",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "구체적인, 특정한",
+"englishMeaning": "clearly defined, exact, or relating to a particular thing",
+"exampleSentences": [
+{
+"english": "Please give me a specific example.",
+"korean": "구체적인 예시를 하나 주세요."
+},
+{
+"english": "The rule applies to a specific group of users.",
+"korean": "그 규칙은 특정 사용자 집단에 적용된다."
+}
+]
+}
+],
+"forms": {
+"noun": "specificity",
+"adverb": "specifically",
+"plural": "specifics"
+},
+"formDetails": [
+{
+"formKey": "adverb",
+"koreanMeaning": "구체적으로, 특히",
+"englishMeaning": "in a clear, exact, or particular way",
+"exampleSentences": [
+{
+"english": "The report specifically mentions lighting quality.",
+"korean": "그 보고서는 조명 품질을 구체적으로 언급한다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "구체성, 특수성",
+"englishMeaning": "the quality of being exact or particular",
+"exampleSentences": [
+{
+"english": "The proposal lacks specificity.",
+"korean": "그 제안서는 구체성이 부족하다."
+}
+]
+}
+],
+"synonyms": [
+"particular",
+"exact",
+"precise",
+"defined",
+"concrete"
+],
+"notes": "Specific은 general의 반대 개념으로, 막연하지 않고 정확히 한정된 것을 의미한다. Specific example, specific purpose, specific requirement처럼 자주 쓰인다."
+},
+{
+"word": "general",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "일반적인, 전반적인",
+"englishMeaning": "relating to most people, things, or situations rather than specific details",
+"exampleSentences": [
+{
+"english": "The article gives a general overview of the topic.",
+"korean": "그 글은 주제에 대한 전반적인 개요를 제공한다."
+},
+{
+"english": "This rule is intended for general use.",
+"korean": "이 규칙은 일반적인 사용을 목적으로 한다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "장군",
+"englishMeaning": "a high-ranking officer in the army",
+"exampleSentences": [
+{
+"english": "The general led the army during the war.",
+"korean": "그 장군은 전쟁 중 군대를 이끌었다."
+}
+]
+}
+],
+"forms": {
+"noun": "generality",
+"adverb": "generally"
+},
+"formDetails": [
+{
+"formKey": "adverb",
+"koreanMeaning": "일반적으로, 대체로",
+"englishMeaning": "usually or in most situations",
+"exampleSentences": [
+{
+"english": "People generally prefer clear instructions.",
+"korean": "사람들은 일반적으로 명확한 지시를 선호한다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "일반성",
+"englishMeaning": "the quality of being broad or not specific",
+"exampleSentences": [
+{
+"english": "The generality of the statement makes it difficult to apply.",
+"korean": "그 진술의 일반성 때문에 적용하기가 어렵다."
+}
+]
+}
+],
+"synonyms": [
+"common",
+"overall",
+"broad",
+"usual",
+"universal"
+],
+"notes": "General은 specific과 대비된다. General idea는 대략적인 생각, general public은 일반 대중을 의미한다."
+},
+{
+"word": "similar",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "비슷한, 유사한",
+"englishMeaning": "almost the same but not exactly the same",
+"exampleSentences": [
+{
+"english": "The two designs are similar in color and shape.",
+"korean": "두 디자인은 색상과 형태가 비슷하다."
+},
+{
+"english": "We had a similar experience last year.",
+"korean": "우리는 작년에 비슷한 경험을 했다."
+}
+]
+}
+],
+"forms": {
+"noun": "similarity",
+"adverb": "similarly",
+"plural": "similarities"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "유사성",
+"englishMeaning": "the quality of being alike",
+"exampleSentences": [
+{
+"english": "There is a strong similarity between the two cases.",
+"korean": "두 사례 사이에는 강한 유사성이 있다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "비슷하게, 마찬가지로",
+"englishMeaning": "in a similar way",
+"exampleSentences": [
+{
+"english": "The second group responded similarly.",
+"korean": "두 번째 집단도 비슷하게 반응하였다."
+}
+]
+}
+],
+"synonyms": [
+"alike",
+"comparable",
+"related",
+"resembling",
+"close"
+],
+"notes": "Similar는 similar to 형태로 자주 쓰인다. 'A is similar with B'보다 'A is similar to B'가 자연스럽다."
+},
+{
+"word": "contrast",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "대조, 대비",
+"englishMeaning": "a noticeable difference between two or more things",
+"exampleSentences": [
+{
+"english": "The contrast between light and shadow creates a dramatic effect.",
+"korean": "빛과 그림자의 대비는 극적인 효과를 만든다."
+},
+{
+"english": "There is a clear contrast between the two opinions.",
+"korean": "두 의견 사이에는 뚜렷한 대조가 있다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "대조하다, 대비시키다",
+"englishMeaning": "to compare two things in order to show their differences",
+"exampleSentences": [
+{
+"english": "The essay contrasts traditional and modern approaches.",
+"korean": "그 에세이는 전통적 접근법과 현대적 접근법을 대조한다."
+}
+]
+}
+],
+"forms": {
+"past": "contrasted",
+"pastParticiple": "contrasted",
+"presentParticiple": "contrasting",
+"adjective": "contrasting",
+"adverb": "contrastingly",
+"plural": "contrasts"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "대조적인",
+"englishMeaning": "showing clear differences",
+"exampleSentences": [
+{
+"english": "The room uses contrasting materials to create visual interest.",
+"korean": "그 방은 시각적 흥미를 만들기 위해 대조적인 재료를 사용한다."
+}
+]
+},
+{
+"formKey": "plural",
+"koreanMeaning": "대조들, 차이점들",
+"englishMeaning": "multiple differences between things",
+"exampleSentences": [
+{
+"english": "The contrasts between the two cultures are fascinating.",
+"korean": "두 문화 사이의 대조는 흥미롭다."
+}
+]
+}
+],
+"synonyms": [
+"difference",
+"opposition",
+"comparison",
+"distinction",
+"variation"
+],
+"notes": "Contrast는 차이를 강조하는 비교이다. In contrast는 '반면에'라는 연결 표현으로 많이 사용된다."
+},
+{
+"word": "compare",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "비교하다",
+"englishMeaning": "to examine two or more things to see how they are similar or different",
+"exampleSentences": [
+{
+"english": "The study compares two different teaching methods.",
+"korean": "그 연구는 두 가지 다른 교수 방법을 비교한다."
+},
+{
+"english": "It is useful to compare the results before drawing a conclusion.",
+"korean": "결론을 내리기 전에 결과를 비교하는 것이 유용하다."
+}
+]
+}
+],
+"forms": {
+"past": "compared",
+"pastParticiple": "compared",
+"presentParticiple": "comparing",
+"noun": "comparison",
+"adjective": "comparative",
+"adverb": "comparatively"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "비교",
+"englishMeaning": "the act of examining similarities and differences",
+"exampleSentences": [
+{
+"english": "The chart provides a comparison of prices.",
+"korean": "그 차트는 가격 비교를 제공한다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "비교의, 비교적인",
+"englishMeaning": "involving comparison between things",
+"exampleSentences": [
+{
+"english": "The paper presents a comparative analysis of three models.",
+"korean": "그 논문은 세 가지 모델에 대한 비교 분석을 제시한다."
+}
+]
+}
+],
+"synonyms": [
+"contrast",
+"evaluate",
+"examine",
+"measure",
+"assess"
+],
+"notes": "Compare A with B는 두 대상을 비교한다는 뜻이고, compare A to B는 A를 B에 비유한다는 뜻으로 쓰일 수 있다."
+},
+{
+"word": "vary",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "다양하다, 달라지다",
+"englishMeaning": "to be different or to change depending on the situation",
+"exampleSentences": [
+{
+"english": "Prices vary depending on the material.",
+"korean": "가격은 재료에 따라 달라진다."
+},
+{
+"english": "The results vary from person to person.",
+"korean": "결과는 사람마다 다르다."
+}
+]
+}
+],
+"forms": {
+"past": "varied",
+"pastParticiple": "varied",
+"presentParticiple": "varying",
+"noun": "variation",
+"adjective": "various",
+"adverb": "variously",
+"plural": "variations"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "다양한",
+"englishMeaning": "many different kinds of",
+"exampleSentences": [
+{
+"english": "The app supports various learning styles.",
+"korean": "그 앱은 다양한 학습 방식을 지원한다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "변화, 차이, 변형",
+"englishMeaning": "a difference or change in form, amount, or condition",
+"exampleSentences": [
+{
+"english": "There is considerable variation in user responses.",
+"korean": "사용자 반응에는 상당한 차이가 있다."
+}
+]
+}
+],
+"synonyms": [
+"differ",
+"change",
+"fluctuate",
+"range",
+"diverge"
+],
+"notes": "Vary는 '달라지다'라는 동사이고 various는 '다양한'이라는 형용사이다. vary by, vary depending on, vary from A to B 구조가 자주 쓰인다."
+},
+{
+"word": "maintain",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "유지하다",
+"englishMeaning": "to keep something in the same condition, level, or state",
+"exampleSentences": [
+{
+"english": "It is important to maintain a consistent study routine.",
+"korean": "일관된 학습 루틴을 유지하는 것은 중요하다."
+},
+{
+"english": "The system helps maintain indoor air quality.",
+"korean": "그 시스템은 실내 공기 질을 유지하는 데 도움을 준다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "주장하다",
+"englishMeaning": "to state that something is true, especially despite disagreement",
+"exampleSentences": [
+{
+"english": "She maintained that the decision was fair.",
+"korean": "그녀는 그 결정이 공정하다고 주장하였다."
+}
+]
+}
+],
+"forms": {
+"past": "maintained",
+"pastParticiple": "maintained",
+"presentParticiple": "maintaining",
+"noun": "maintenance",
+"adjective": "maintainable"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "유지, 관리, 보수",
+"englishMeaning": "the process of keeping something in good condition",
+"exampleSentences": [
+{
+"english": "Regular maintenance prevents equipment failure.",
+"korean": "정기적인 유지관리는 장비 고장을 예방한다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "유지 가능한",
+"englishMeaning": "able to be kept in good condition or continued",
+"exampleSentences": [
+{
+"english": "The team chose a maintainable software structure.",
+"korean": "그 팀은 유지 가능한 소프트웨어 구조를 선택하였다."
+}
+]
+}
+],
+"synonyms": [
+"keep",
+"preserve",
+"sustain",
+"continue",
+"uphold"
+],
+"notes": "Maintain은 상태, 수준, 관계, 시설 등을 계속 유지한다는 뜻이다. Maintenance는 건축, 시설, 시스템 관리에서 매우 자주 쓰인다."
+},
+{
+"word": "obtain",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "얻다, 획득하다",
+"englishMeaning": "to get or acquire something, especially through effort or a formal process",
+"exampleSentences": [
+{
+"english": "The researchers obtained data from public records.",
+"korean": "연구자들은 공공 기록에서 데이터를 얻었다."
+},
+{
+"english": "You must obtain permission before using the material.",
+"korean": "그 자료를 사용하기 전에 허가를 받아야 한다."
+}
+]
+}
+],
+"forms": {
+"past": "obtained",
+"pastParticiple": "obtained",
+"presentParticiple": "obtaining",
+"adjective": "obtainable"
+},
+"formDetails": [
+{
+"formKey": "pastParticiple",
+"koreanMeaning": "얻어진, 획득된",
+"englishMeaning": "received or acquired",
+"exampleSentences": [
+{
+"english": "The obtained results were used in the final analysis.",
+"korean": "얻어진 결과는 최종 분석에 사용되었다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "얻을 수 있는",
+"englishMeaning": "able to be gotten or acquired",
+"exampleSentences": [
+{
+"english": "The document is obtainable through the official website.",
+"korean": "그 문서는 공식 웹사이트를 통해 얻을 수 있다."
+}
+]
+}
+],
+"synonyms": [
+"get",
+"acquire",
+"gain",
+"secure",
+"receive"
+],
+"notes": "Obtain은 get보다 격식 있는 표현이며, 자료, 허가, 결과, 자격 등을 노력이나 절차를 통해 얻는다는 느낌이 있다."
+},
+{
+"word": "create",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "창조하다, 만들다",
+"englishMeaning": "to make something new or bring something into existence",
+"exampleSentences": [
+{
+"english": "The designer created a flexible workspace.",
+"korean": "디자이너는 유연한 업무 공간을 만들었다."
+},
+{
+"english": "The app allows users to create custom word lists.",
+"korean": "그 앱은 사용자가 맞춤 단어 목록을 만들 수 있게 한다."
+}
+]
+}
+],
+"forms": {
+"past": "created",
+"pastParticiple": "created",
+"presentParticiple": "creating",
+"noun": "creation",
+"adjective": "creative",
+"adverb": "creatively"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "창조, 창작물",
+"englishMeaning": "the act of making something new or something that has been made",
+"exampleSentences": [
+{
+"english": "The creation of the new system took several months.",
+"korean": "새 시스템의 제작에는 몇 달이 걸렸다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "창의적인",
+"englishMeaning": "able to produce new and original ideas",
+"exampleSentences": [
+{
+"english": "Creative thinking is important in design.",
+"korean": "창의적인 사고는 디자인에서 중요하다."
+}
+]
+}
+],
+"synonyms": [
+"make",
+"produce",
+"generate",
+"build",
+"form"
+],
+"notes": "Create는 단순히 물건을 만드는 것뿐 아니라 분위기, 기회, 문제, 시스템 등을 만들어내는 데도 사용된다."
+},
+{
+"word": "develop",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "발달하다, 개발하다",
+"englishMeaning": "to grow, improve, or create something over time",
+"exampleSentences": [
+{
+"english": "The team developed a new mobile app.",
+"korean": "그 팀은 새로운 모바일 앱을 개발하였다."
+},
+{
+"english": "Children develop language skills through interaction.",
+"korean": "아이들은 상호작용을 통해 언어 능력을 발달시킨다."
+}
+]
+}
+],
+"forms": {
+"past": "developed",
+"pastParticiple": "developed",
+"presentParticiple": "developing",
+"noun": "development",
+"adjective": "developed",
+"adverb": "developmentally"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "발달, 개발",
+"englishMeaning": "the process of growth, improvement, or creation",
+"exampleSentences": [
+{
+"english": "Software development requires planning and testing.",
+"korean": "소프트웨어 개발에는 계획과 테스트가 필요하다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "발달한, 개발된",
+"englishMeaning": "advanced or created through development",
+"exampleSentences": [
+{
+"english": "The developed model was tested with real users.",
+"korean": "개발된 모델은 실제 사용자와 함께 테스트되었다."
+}
+]
+}
+],
+"synonyms": [
+"grow",
+"improve",
+"create",
+"advance",
+"evolve"
+],
+"notes": "Develop은 시간이 지나면서 성장하거나 개선되는 과정의 느낌이 강하다. Develop skills, develop a system, develop an idea처럼 다양하게 쓰인다."
+},
+{
+"word": "increase",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "증가하다, 증가시키다",
+"englishMeaning": "to become greater in number, amount, size, or degree",
+"exampleSentences": [
+{
+"english": "The number of users increased rapidly.",
+"korean": "사용자 수가 빠르게 증가하였다."
+},
+{
+"english": "The company increased its investment in research.",
+"korean": "그 회사는 연구 투자를 늘렸다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "증가",
+"englishMeaning": "a rise in number, amount, size, or degree",
+"exampleSentences": [
+{
+"english": "There was a sharp increase in demand.",
+"korean": "수요가 급격히 증가하였다."
+}
+]
+}
+],
+"forms": {
+"past": "increased",
+"pastParticiple": "increased",
+"presentParticiple": "increasing",
+"adjective": "increased",
+"adverb": "increasingly",
+"plural": "increases"
+},
+"formDetails": [
+{
+"formKey": "adverb",
+"koreanMeaning": "점점 더",
+"englishMeaning": "more and more over time",
+"exampleSentences": [
+{
+"english": "Online learning is becoming increasingly common.",
+"korean": "온라인 학습은 점점 더 흔해지고 있다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "증가한",
+"englishMeaning": "greater than before",
+"exampleSentences": [
+{
+"english": "The increased workload affected employee satisfaction.",
+"korean": "증가한 업무량은 직원 만족도에 영향을 미쳤다."
+}
+]
+}
+],
+"synonyms": [
+"rise",
+"grow",
+"expand",
+"raise",
+"boost"
+],
+"notes": "Increase는 자동사와 타동사 모두 가능하다. The price increased는 '가격이 증가했다', They increased the price는 '그들이 가격을 올렸다'이다."
+},
+{
+"word": "decrease",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "감소하다, 감소시키다",
+"englishMeaning": "to become smaller or less in number, amount, size, or degree",
+"exampleSentences": [
+{
+"english": "The error rate decreased after the system update.",
+"korean": "시스템 업데이트 후 오류율이 감소하였다."
+},
+{
+"english": "The new policy helped decrease energy use.",
+"korean": "새 정책은 에너지 사용을 줄이는 데 도움이 되었다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "감소",
+"englishMeaning": "a reduction in number, amount, size, or degree",
+"exampleSentences": [
+{
+"english": "The report shows a decrease in air pollution.",
+"korean": "그 보고서는 대기오염의 감소를 보여준다."
+}
+]
+}
+],
+"forms": {
+"past": "decreased",
+"pastParticiple": "decreased",
+"presentParticiple": "decreasing",
+"adjective": "decreased",
+"adverb": "decreasingly",
+"plural": "decreases"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "감소한",
+"englishMeaning": "less than before",
+"exampleSentences": [
+{
+"english": "Decreased demand affected production.",
+"korean": "감소한 수요는 생산에 영향을 미쳤다."
+}
+]
+},
+{
+"formKey": "presentParticiple",
+"koreanMeaning": "감소하는",
+"englishMeaning": "becoming smaller or less",
+"exampleSentences": [
+{
+"english": "The decreasing cost of technology has changed education.",
+"korean": "기술 비용의 감소는 교육을 변화시켰다."
+}
+]
+}
+],
+"synonyms": [
+"decline",
+"reduce",
+"drop",
+"fall",
+"lessen"
+],
+"notes": "Decrease는 increase의 반대말이다. Decrease in demand는 '수요 감소', decrease by 10 percent는 '10퍼센트 감소하다'이다."
+},
+{
+"word": "major",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "주요한, 큰",
+"englishMeaning": "important, serious, or large in size, degree, or influence",
+"exampleSentences": [
+{
+"english": "Cost was a major factor in the decision.",
+"korean": "비용은 그 결정에서 주요한 요인이었다."
+},
+{
+"english": "The city faces major environmental challenges.",
+"korean": "그 도시는 주요한 환경 문제에 직면해 있다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "전공",
+"englishMeaning": "the main subject a student studies at a college or university",
+"exampleSentences": [
+{
+"english": "Her major is computer science.",
+"korean": "그녀의 전공은 컴퓨터공학이다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "전공하다",
+"englishMeaning": "to study a particular subject as one's main field",
+"exampleSentences": [
+{
+"english": "He majored in economics.",
+"korean": "그는 경제학을 전공하였다."
+}
+]
+}
+],
+"forms": {
+"past": "majored",
+"pastParticiple": "majored",
+"presentParticiple": "majoring",
+"noun": "majority",
+"adverb": "majorly",
+"plural": "majors"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "대다수, 과반수",
+"englishMeaning": "more than half of a group or the larger part",
+"exampleSentences": [
+{
+"english": "The majority of participants agreed with the statement.",
+"korean": "참가자의 대다수가 그 진술에 동의하였다."
+}
+]
+},
+{
+"formKey": "plural",
+"koreanMeaning": "전공자들, 전공 과목들",
+"englishMeaning": "students' main fields of study or students who study them",
+"exampleSentences": [
+{
+"english": "Business majors often study marketing and finance.",
+"korean": "경영학 전공자들은 보통 마케팅과 재무를 공부한다."
+}
+]
+}
+],
+"synonyms": [
+"important",
+"main",
+"primary",
+"significant",
+"serious"
+],
+"notes": "Major는 형용사로 '주요한', 명사로 '전공', 동사로 '전공하다'라는 뜻이 있다. Minor와 반대되는 의미로 자주 쓰인다."
+},
+{
+"word": "minor",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "사소한, 작은",
+"englishMeaning": "not very important, serious, or large",
+"exampleSentences": [
+{
+"english": "The report needs only minor revisions.",
+"korean": "그 보고서는 사소한 수정만 필요하다."
+},
+{
+"english": "There was a minor error in the calculation.",
+"korean": "계산에 작은 오류가 있었다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "미성년자, 부전공",
+"englishMeaning": "a person under the legal age or a secondary academic subject",
+"exampleSentences": [
+{
+"english": "She chose psychology as her minor.",
+"korean": "그녀는 심리학을 부전공으로 선택했다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "부전공하다",
+"englishMeaning": "to study a secondary subject at college or university",
+"exampleSentences": [
+{
+"english": "He minored in statistics.",
+"korean": "그는 통계학을 부전공하였다."
+}
+]
+}
+],
+"forms": {
+"past": "minored",
+"pastParticiple": "minored",
+"presentParticiple": "minoring",
+"noun": "minority",
+"plural": "minors"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "소수, 소수 집단",
+"englishMeaning": "a smaller number or part of a group",
+"exampleSentences": [
+{
+"english": "Only a minority of users selected that option.",
+"korean": "소수의 사용자만 그 옵션을 선택하였다."
+}
+]
+},
+{
+"formKey": "plural",
+"koreanMeaning": "미성년자들, 부전공들",
+"englishMeaning": "people under legal age or secondary fields of study",
+"exampleSentences": [
+{
+"english": "The program is not available to minors.",
+"korean": "그 프로그램은 미성년자에게 제공되지 않는다."
+}
+]
+}
+],
+"synonyms": [
+"small",
+"slight",
+"lesser",
+"unimportant",
+"secondary"
+],
+"notes": "Minor는 major의 반대말이다. Minor problem은 '사소한 문제', minor injury는 '경미한 부상'이다."
+},
+{
+"word": "complex",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "복잡한",
+"englishMeaning": "made of many connected parts and difficult to understand or deal with",
+"exampleSentences": [
+{
+"english": "The system is too complex for new users.",
+"korean": "그 시스템은 신규 사용자에게 너무 복잡하다."
+},
+{
+"english": "Urban planning involves complex social and economic factors.",
+"korean": "도시계획은 복잡한 사회적·경제적 요인을 포함한다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "복합체, 단지",
+"englishMeaning": "a group of connected buildings, ideas, or things",
+"exampleSentences": [
+{
+"english": "The company built a new research complex.",
+"korean": "그 회사는 새로운 연구 단지를 건설하였다."
+}
+]
+}
+],
+"forms": {
+"noun": "complexity",
+"adverb": "complexly",
+"plural": "complexes"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "복잡성",
+"englishMeaning": "the quality of being complicated",
+"exampleSentences": [
+{
+"english": "The complexity of the problem made it difficult to solve.",
+"korean": "문제의 복잡성 때문에 해결하기 어려웠다."
+}
+]
+},
+{
+"formKey": "plural",
+"koreanMeaning": "복합 단지들, 복합체들",
+"englishMeaning": "multiple groups of connected buildings or things",
+"exampleSentences": [
+{
+"english": "Several apartment complexes were built near the station.",
+"korean": "역 근처에 여러 아파트 단지가 지어졌다."
+}
+]
+}
+],
+"synonyms": [
+"complicated",
+"intricate",
+"difficult",
+"multifaceted",
+"involved"
+],
+"notes": "Complex는 단순히 어렵다는 뜻보다 여러 요소가 얽혀 있어서 복잡하다는 의미가 강하다. Complex problem, complex system처럼 자주 쓰인다."
+},
+{
+"word": "simple",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "단순한, 간단한",
+"englishMeaning": "easy to understand, do, or use; not complicated",
+"exampleSentences": [
+{
+"english": "The instructions are simple and clear.",
+"korean": "그 지침은 간단하고 명확하다."
+},
+{
+"english": "A simple design can often be more effective.",
+"korean": "단순한 디자인이 종종 더 효과적일 수 있다."
+}
+]
+}
+],
+"forms": {
+"noun": "simplicity",
+"adverb": "simply"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "단순함, 간결함",
+"englishMeaning": "the quality of being easy to understand or not complicated",
+"exampleSentences": [
+{
+"english": "The simplicity of the interface makes it easy to use.",
+"korean": "인터페이스의 단순함은 사용을 쉽게 만든다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "간단히, 단순히",
+"englishMeaning": "in an easy or uncomplicated way",
+"exampleSentences": [
+{
+"english": "The idea can be explained simply.",
+"korean": "그 아이디어는 간단히 설명될 수 있다."
+}
+]
+}
+],
+"synonyms": [
+"easy",
+"plain",
+"basic",
+"straightforward",
+"uncomplicated"
+],
+"notes": "Simple은 complex의 반대말이다. Simple은 긍정적으로 '명확하고 간단한'이라는 뜻이 될 수 있지만, 때로는 '너무 단순한'이라는 부정적 뉘앙스도 가능하다."
+},
+{
+"word": "accurate",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "정확한",
+"englishMeaning": "correct, exact, and free from mistakes",
+"exampleSentences": [
+{
+"english": "Accurate data are essential for reliable research.",
+"korean": "정확한 데이터는 신뢰할 수 있는 연구에 필수적이다."
+},
+{
+"english": "The app provides accurate pronunciation examples.",
+"korean": "그 앱은 정확한 발음 예시를 제공한다."
+}
+]
+}
+],
+"forms": {
+"noun": "accuracy",
+"adverb": "accurately"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "정확성",
+"englishMeaning": "the quality of being correct or exact",
+"exampleSentences": [
+{
+"english": "The accuracy of the results depends on the quality of the data.",
+"korean": "결과의 정확성은 데이터의 품질에 달려 있다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "정확하게",
+"englishMeaning": "in a correct or exact way",
+"exampleSentences": [
+{
+"english": "The system accurately identifies spelling mistakes.",
+"korean": "그 시스템은 철자 오류를 정확하게 식별한다."
+}
+]
+}
+],
+"synonyms": [
+"correct",
+"exact",
+"precise",
+"reliable",
+"true"
+],
+"notes": "Accurate는 정보, 수치, 설명 등이 실제와 맞는다는 뜻이다. Precise는 더 세밀하고 정밀하다는 의미가 강하다."
+},
+{
+"word": "available",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "이용 가능한, 구할 수 있는",
+"englishMeaning": "able to be used, obtained, seen, or contacted",
+"exampleSentences": [
+{
+"english": "The report is available online.",
+"korean": "그 보고서는 온라인에서 이용 가능하다."
+},
+{
+"english": "Several options are available for new users.",
+"korean": "신규 사용자를 위한 여러 옵션이 제공된다."
+}
+]
+},
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "시간이 되는",
+"englishMeaning": "free and able to meet, talk, or do something",
+"exampleSentences": [
+{
+"english": "Are you available for a meeting tomorrow?",
+"korean": "내일 회의 가능하신가요?"
+}
+]
+}
+],
+"forms": {
+"noun": "availability",
+"adverb": "availably"
+},
+"formDetails": [
+{
+"formKey": "noun",
+"koreanMeaning": "이용 가능성, 가능 시간",
+"englishMeaning": "the state of being available",
+"exampleSentences": [
+{
+"english": "Please check the availability of the meeting room.",
+"korean": "회의실 이용 가능 여부를 확인해 주세요."
+}
+]
+}
+],
+"synonyms": [
+"accessible",
+"obtainable",
+"ready",
+"free",
+"open"
+],
+"notes": "Available은 물건이나 정보가 '이용 가능하다'는 뜻과 사람이 '시간이 된다'는 뜻으로 모두 자주 쓰인다."
+},
+{
+"word": "common",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "흔한, 공통의",
+"englishMeaning": "happening often or shared by two or more people or things",
+"exampleSentences": [
+{
+"english": "This is a common mistake among beginners.",
+"korean": "이것은 초보자들에게 흔한 실수이다."
+},
+{
+"english": "The two cultures share several common values.",
+"korean": "두 문화는 여러 공통 가치를 공유한다."
+}
+]
+}
+],
+"forms": {
+"noun": "commonality",
+"adverb": "commonly"
+},
+"formDetails": [
+{
+"formKey": "adverb",
+"koreanMeaning": "흔히, 일반적으로",
+"englishMeaning": "often or usually",
+"exampleSentences": [
+{
+"english": "This word is commonly used in academic writing.",
+"korean": "이 단어는 학술 글쓰기에서 흔히 사용된다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "공통점",
+"englishMeaning": "a shared feature or quality",
+"exampleSentences": [
+{
+"english": "The studies have one important commonality.",
+"korean": "그 연구들은 하나의 중요한 공통점을 가진다."
+}
+]
+}
+],
+"synonyms": [
+"usual",
+"ordinary",
+"frequent",
+"shared",
+"general"
+],
+"notes": "Common은 '흔한'이라는 뜻과 '공통의'라는 뜻이 있다. Common sense는 상식, common goal은 공동 목표를 의미한다."
+},
+{
+"word": "individual",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "adjective",
+"koreanMeaning": "개인의, 개별적인",
+"englishMeaning": "relating to one person or thing rather than a group",
+"exampleSentences": [
+{
+"english": "The app adapts to individual learning needs.",
+"korean": "그 앱은 개인의 학습 요구에 맞게 조정된다."
+},
+{
+"english": "Each individual case should be considered separately.",
+"korean": "각 개별 사례는 따로 고려되어야 한다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "개인, 개체",
+"englishMeaning": "a single person or thing",
+"exampleSentences": [
+{
+"english": "Every individual has different preferences.",
+"korean": "모든 개인은 서로 다른 선호를 가진다."
+}
+]
+}
+],
+"forms": {
+"noun": "individuality",
+"adjective": "individualized",
+"adverb": "individually",
+"plural": "individuals"
+},
+"formDetails": [
+{
+"formKey": "adverb",
+"koreanMeaning": "개별적으로",
+"englishMeaning": "separately, one by one",
+"exampleSentences": [
+{
+"english": "The responses were analyzed individually.",
+"korean": "응답들은 개별적으로 분석되었다."
+}
+]
+},
+{
+"formKey": "noun",
+"koreanMeaning": "개성, 개인성",
+"englishMeaning": "the qualities that make one person or thing different from others",
+"exampleSentences": [
+{
+"english": "The design allows users to express their individuality.",
+"korean": "그 디자인은 사용자가 자신의 개성을 표현할 수 있게 한다."
+}
+]
+}
+],
+"synonyms": [
+"personal",
+"separate",
+"single",
+"particular",
+"distinct"
+],
+"notes": "Individual은 집단과 대비되는 '개인' 또는 '개별 대상'을 강조한다. Individual needs, individual differences처럼 자주 쓰인다."
+},
+{
+"word": "community",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "공동체, 지역사회",
+"englishMeaning": "a group of people who live in the same area or share interests, identity, or goals",
+"exampleSentences": [
+{
+"english": "The library serves the local community.",
+"korean": "그 도서관은 지역사회를 위해 기능한다."
+},
+{
+"english": "Online communities allow people to share knowledge.",
+"korean": "온라인 공동체는 사람들이 지식을 공유할 수 있게 한다."
+}
+]
+}
+],
+"forms": {
+"plural": "communities",
+"adjective": "communal",
+"adverb": "communally"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "공동체들, 지역사회들",
+"englishMeaning": "multiple groups of people connected by place, interest, or identity",
+"exampleSentences": [
+{
+"english": "Different communities have different cultural traditions.",
+"korean": "서로 다른 공동체들은 서로 다른 문화적 전통을 가진다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "공동의, 공동체의",
+"englishMeaning": "shared by a community",
+"exampleSentences": [
+{
+"english": "The project created a communal space for residents.",
+"korean": "그 프로젝트는 주민들을 위한 공동 공간을 만들었다."
+}
+]
+}
+],
+"synonyms": [
+"society",
+"group",
+"neighborhood",
+"public",
+"collective"
+],
+"notes": "Community는 지역사회뿐 아니라 같은 관심사나 목적을 가진 사람들의 집단도 의미한다. Design community, online community처럼 넓게 쓰인다."
+},
+{
+"word": "culture",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "문화",
+"englishMeaning": "the customs, beliefs, arts, values, and way of life of a group or society",
+"exampleSentences": [
+{
+"english": "Language is closely connected to culture.",
+"korean": "언어는 문화와 밀접하게 연결되어 있다."
+},
+{
+"english": "The museum introduces visitors to local culture.",
+"korean": "그 박물관은 방문객들에게 지역 문화를 소개한다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "조직문화, 분위기",
+"englishMeaning": "the shared values and practices of an organization or group",
+"exampleSentences": [
+{
+"english": "A healthy workplace culture improves employee satisfaction.",
+"korean": "건강한 직장 문화는 직원 만족도를 향상시킨다."
+}
+]
+}
+],
+"forms": {
+"adjective": "cultural",
+"adverb": "culturally",
+"plural": "cultures"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "문화의, 문화적인",
+"englishMeaning": "related to culture",
+"exampleSentences": [
+{
+"english": "The city has many cultural attractions.",
+"korean": "그 도시는 많은 문화 명소를 가지고 있다."
+}
+]
+},
+{
+"formKey": "adverb",
+"koreanMeaning": "문화적으로",
+"englishMeaning": "in a way related to culture",
+"exampleSentences": [
+{
+"english": "The design is culturally meaningful.",
+"korean": "그 디자인은 문화적으로 의미가 있다."
+}
+]
+}
+],
+"synonyms": [
+"tradition",
+"customs",
+"civilization",
+"way of life",
+"values"
+],
+"notes": "Culture는 국가나 지역의 문화뿐 아니라 조직문화, 팬 문화, 디지털 문화 등 집단의 공유된 가치와 행동 방식을 의미한다."
+},
+{
+"word": "economy",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "경제",
+"englishMeaning": "the system of production, trade, money, and resources in a country or region",
+"exampleSentences": [
+{
+"english": "The global economy affects local businesses.",
+"korean": "세계 경제는 지역 기업에 영향을 미친다."
+},
+{
+"english": "A strong economy creates more job opportunities.",
+"korean": "강한 경제는 더 많은 일자리 기회를 만든다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "절약",
+"englishMeaning": "careful use of money, time, or resources",
+"exampleSentences": [
+{
+"english": "The design emphasizes economy of space.",
+"korean": "그 디자인은 공간의 절약을 강조한다."
+}
+]
+}
+],
+"forms": {
+"adjective": "economic",
+"adjective2": "economical",
+"adverb": "economically",
+"plural": "economies"
+},
+"formDetails": [
+{
+"formKey": "adjective",
+"koreanMeaning": "경제의, 경제적인",
+"englishMeaning": "related to the economy or financial systems",
+"exampleSentences": [
+{
+"english": "Economic growth depends on many factors.",
+"korean": "경제 성장은 많은 요인에 달려 있다."
+}
+]
+},
+{
+"formKey": "adjective2",
+"koreanMeaning": "절약이 되는, 경제적인",
+"englishMeaning": "using money or resources efficiently",
+"exampleSentences": [
+{
+"english": "LED lighting is an economical choice in the long term.",
+"korean": "LED 조명은 장기적으로 경제적인 선택이다."
+}
+]
+},
+{
+"formKey": "plural",
+"koreanMeaning": "경제들",
+"englishMeaning": "the economic systems of multiple countries or regions",
+"exampleSentences": [
+{
+"english": "Developing economies face different challenges.",
+"korean": "개발도상 경제들은 서로 다른 과제에 직면한다."
+}
+]
+}
+],
+"synonyms": [
+"financial system",
+"market",
+"commerce",
+"industry",
+"thrift"
+],
+"notes": "Economic은 '경제와 관련된'이라는 뜻이고 economical은 '돈이나 자원을 절약하는'이라는 뜻이다. 두 단어를 구분해서 외우는 것이 중요하다."
+},
+{
+"word": "policy",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "정책, 방침",
+"englishMeaning": "a set of rules, plans, or principles used by an organization or government",
+"exampleSentences": [
+{
+"english": "The government introduced a new housing policy.",
+"korean": "정부는 새로운 주택 정책을 도입하였다."
+},
+{
+"english": "The company has a strict privacy policy.",
+"korean": "그 회사는 엄격한 개인정보 보호 방침을 가지고 있다."
+}
+]
+}
+],
+"forms": {
+"plural": "policies"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "정책들, 방침들",
+"englishMeaning": "multiple rules, plans, or principles",
+"exampleSentences": [
+{
+"english": "Different countries have different education policies.",
+"korean": "서로 다른 국가들은 서로 다른 교육 정책을 가지고 있다."
+}
+]
+}
+],
+"synonyms": [
+"rule",
+"strategy",
+"plan",
+"guideline",
+"principle"
+],
+"notes": "Policy는 정부 정책뿐 아니라 회사 방침, 앱의 개인정보 처리방침, 학교 규정 등에도 사용된다."
+},
+{
+"word": "issue",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "문제, 쟁점",
+"englishMeaning": "an important topic, problem, or matter that people discuss or need to deal with",
+"exampleSentences": [
+{
+"english": "The report discusses several social issues.",
+"korean": "그 보고서는 여러 사회적 쟁점을 논의한다."
+},
+{
+"english": "We need to solve this issue before launching the app.",
+"korean": "앱을 출시하기 전에 이 문제를 해결해야 한다."
+}
+]
+},
+{
+"partOfSpeech": "verb",
+"koreanMeaning": "발행하다, 발표하다",
+"englishMeaning": "to officially provide or release something",
+"exampleSentences": [
+{
+"english": "The organization issued a public statement.",
+"korean": "그 조직은 공식 성명을 발표하였다."
+}
+]
+}
+],
+"forms": {
+"past": "issued",
+"pastParticiple": "issued",
+"presentParticiple": "issuing",
+"plural": "issues"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "문제들, 쟁점들",
+"englishMeaning": "multiple problems or topics for discussion",
+"exampleSentences": [
+{
+"english": "Technical issues delayed the release.",
+"korean": "기술적 문제들이 출시를 지연시켰다."
+}
+]
+},
+{
+"formKey": "pastParticiple",
+"koreanMeaning": "발행된, 발표된",
+"englishMeaning": "officially released or provided",
+"exampleSentences": [
+{
+"english": "The issued guidelines apply to all employees.",
+"korean": "발표된 지침은 모든 직원에게 적용된다."
+}
+]
+}
+],
+"synonyms": [
+"problem",
+"matter",
+"topic",
+"concern",
+"subject"
+],
+"notes": "Issue는 problem보다 더 넓은 말로, 단순한 문제뿐 아니라 논의할 주제나 쟁점도 의미한다. Technical issue는 기술적 문제이다."
+},
+{
+"word": "solution",
+"memorizationStatus": "notStarted",
+"meanings": [
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "해결책, 해법",
+"englishMeaning": "a way to solve a problem or deal with a difficult situation",
+"exampleSentences": [
+{
+"english": "The team proposed a practical solution to the problem.",
+"korean": "그 팀은 그 문제에 대한 실용적인 해결책을 제안하였다."
+},
+{
+"english": "Technology can provide new solutions for education.",
+"korean": "기술은 교육을 위한 새로운 해결책을 제공할 수 있다."
+}
+]
+},
+{
+"partOfSpeech": "noun",
+"koreanMeaning": "용액",
+"englishMeaning": "a liquid mixture in which a substance has been dissolved",
+"exampleSentences": [
+{
+"english": "The chemical was mixed with water to form a solution.",
+"korean": "그 화학물질은 물과 섞여 용액을 형성하였다."
+}
+]
+}
+],
+"forms": {
+"adjective": "solvable",
+"plural": "solutions"
+},
+"formDetails": [
+{
+"formKey": "plural",
+"koreanMeaning": "해결책들",
+"englishMeaning": "multiple ways to solve problems",
+"exampleSentences": [
+{
+"english": "Different solutions were tested before the final decision.",
+"korean": "최종 결정 전에 여러 해결책이 테스트되었다."
+}
+]
+},
+{
+"formKey": "adjective",
+"koreanMeaning": "해결 가능한",
+"englishMeaning": "able to be solved",
+"exampleSentences": [
+{
+"english": "The problem is difficult but solvable.",
+"korean": "그 문제는 어렵지만 해결 가능하다."
+}
+]
+}
+],
+"synonyms": [
+"answer",
+"resolution",
+"remedy",
+"fix",
+"method"
+],
+"notes": "Solution은 문제 해결책이라는 뜻이 가장 흔하지만 과학에서는 '용액'이라는 뜻도 있다. Solution to a problem 형태로 자주 사용된다."
+}
+]
+}
