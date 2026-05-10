@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
@@ -25,6 +25,7 @@ import {
   Spacing,
   StatusLabels,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 import {
   MemorizationStatus,
   WordFormDetail,
@@ -33,6 +34,7 @@ import {
 } from '../../src/types';
 
 export default function AddWordScreen() {
+  const { theme } = useTheme();
   const [word, setWord] = useState('');
   const [pronunciation, setPronunciation] = useState('');
   const [meanings, setMeanings] = useState<WordMeaning[]>([
@@ -54,7 +56,7 @@ export default function AddWordScreen() {
   const [saving, setSaving] = useState(false);
   const [showForms, setShowForms] = useState(false);
 
-  // ── 동의어 추가
+  // 동의어 추가
   const addSynonym = () => {
     const trimmed = synonymInput.trim();
     if (!trimmed) return;
@@ -69,7 +71,7 @@ export default function AddWordScreen() {
   const removeSynonym = (s: string) =>
     setSynonyms(synonyms.filter((x) => x !== s));
 
-  // ── 저장
+  // 단어 저장
   const handleSave = async () => {
     const trimmedWord = word.trim();
     if (!trimmedWord) {
@@ -130,7 +132,7 @@ export default function AddWordScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       <KeyboardAvoidingView
         style={styles.kav}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -140,53 +142,48 @@ export default function AddWordScreen() {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-          {/* ── 단어 */}
-          <View style={styles.section}>
-            <FieldLabel label="단어 *" />
+          {/* 단어 입력 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+            <FieldLabel label="단어 *" theme={theme} />
             <TextInput
-              style={styles.inputLarge}
+              style={[styles.inputLarge, { backgroundColor: theme.background, borderColor: theme.primary, color: theme.text.primary }]}
               value={word}
               onChangeText={setWord}
               placeholder="영어 단어 입력"
-              placeholderTextColor={Colors.text.light}
+              placeholderTextColor={theme.text.light}
               autoCapitalize="none"
               autoCorrect={false}
             />
           </View>
 
-          {/* ── 발음 */}
-          <View style={styles.section}>
-            <FieldLabel label="발음 기호" />
+          {/* 단어 발음 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+            <FieldLabel label="발음 기호" theme={theme} />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { backgroundColor: theme.background, borderColor: theme.border, color: theme.text.primary }]}
               value={pronunciation}
               onChangeText={setPronunciation}
-              placeholder="예: rʌn"
-              placeholderTextColor={Colors.text.light}
+              placeholder="예) /rʌn/"
+              placeholderTextColor={theme.text.light}
             />
           </View>
 
-          {/* ── 의미 */}
-          <View style={styles.section}>
-            <FieldLabel label="의미 *" />
+          {/* 단어 뜻 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+            <FieldLabel label="뜻 *" theme={theme} />
             <MeaningForm meanings={meanings} onChange={setMeanings} />
           </View>
 
-          {/* ── 단어 형태 변화 */}
-          <View style={styles.section}>
+          {/* 단어 형태 변화 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
             <TouchableOpacity
               style={styles.toggleHeader}
               onPress={() => setShowForms((v) => !v)}
             >
-              <Ionicons name="git-branch-outline" size={18} color={Colors.primary} />
-              <Text style={styles.toggleHeaderText}>단어 형태 변화</Text>
-              <Ionicons
-                name={showForms ? 'chevron-up' : 'chevron-down'}
-                size={18}
-                color={Colors.text.light}
-              />
+              <Ionicons name="git-branch-outline" size={18} color={theme.primary} />
+              <Text style={[styles.toggleHeaderText, { color: theme.text.primary }]}>단어 형태 변화</Text>
+              <Ionicons name={showForms ? 'chevron-up' : 'chevron-down'} size={18} color={theme.text.light} />
             </TouchableOpacity>
-
             {showForms && (
               <WordFormDetailForm
                 forms={forms}
@@ -197,21 +194,21 @@ export default function AddWordScreen() {
             )}
           </View>
 
-          {/* ── 동의어 */}
-          <View style={styles.section}>
-            <FieldLabel label="동의어 / 유의어" />
+          {/* 단어 동의어 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+            <FieldLabel label="동의어 / 유의어" theme={theme} />
             <View style={styles.synonymInputRow}>
               <TextInput
-                style={[styles.input, { flex: 1 }]}
+                style={[styles.input, { flex: 1, backgroundColor: theme.background, borderColor: theme.border, color: theme.text.primary }]}
                 value={synonymInput}
                 onChangeText={setSynonymInput}
                 placeholder="동의어 입력 후 추가"
-                placeholderTextColor={Colors.text.light}
+                placeholderTextColor={theme.text.light}
                 autoCapitalize="none"
                 returnKeyType="done"
                 onSubmitEditing={addSynonym}
               />
-              <TouchableOpacity style={styles.addBtn} onPress={addSynonym}>
+              <TouchableOpacity style={[styles.addBtn, { backgroundColor: theme.primary }]} onPress={addSynonym}>
                 <Ionicons name="add" size={22} color="#fff" />
               </TouchableOpacity>
             </View>
@@ -220,35 +217,35 @@ export default function AddWordScreen() {
                 {synonyms.map((s) => (
                   <TouchableOpacity
                     key={s}
-                    style={styles.tag}
+                    style={[styles.tag, { backgroundColor: theme.primaryBg, borderColor: theme.primaryLight }]}
                     onPress={() => removeSynonym(s)}
                   >
-                    <Text style={styles.tagText}>{s}</Text>
-                    <Ionicons name="close" size={12} color={Colors.primary} />
+                    <Text style={[styles.tagText, { color: theme.primary }]}>{s}</Text>
+                    <Ionicons name="close" size={12} color={theme.primary} />
                   </TouchableOpacity>
                 ))}
               </View>
             )}
           </View>
 
-          {/* ── 메모 */}
-          <View style={styles.section}>
-            <FieldLabel label="메모" />
+          {/* 단어 메모 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+            <FieldLabel label="메모" theme={theme} />
             <TextInput
-              style={[styles.input, styles.textarea]}
+              style={[styles.input, styles.textarea, { backgroundColor: theme.background, borderColor: theme.border, color: theme.text.primary }]}
               value={notes}
               onChangeText={setNotes}
               placeholder="단어에 대한 메모를 입력하세요"
-              placeholderTextColor={Colors.text.light}
+              placeholderTextColor={theme.text.light}
               multiline
               numberOfLines={4}
               textAlignVertical="top"
             />
           </View>
 
-          {/* ── 암기 상태 */}
-          <View style={styles.section}>
-            <FieldLabel label="암기 상태" />
+          {/* 단어 암기 상태 */}
+          <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+            <FieldLabel label="암기 상태" theme={theme} />
             <View style={styles.statusRow}>
               {(['notStarted', 'memorized', 'confused', 'wrong'] as MemorizationStatus[]).map(
                 (s) => (
@@ -256,10 +253,7 @@ export default function AddWordScreen() {
                     key={s}
                     style={[
                       styles.statusBtn,
-                      {
-                        backgroundColor: Colors.status[s].bg,
-                        borderColor: Colors.status[s].border,
-                      },
+                      { backgroundColor: Colors.status[s].bg, borderColor: Colors.status[s].border },
                       status === s && styles.statusBtnActive,
                     ]}
                     onPress={() => setStatus(s)}
@@ -273,9 +267,9 @@ export default function AddWordScreen() {
             </View>
           </View>
 
-          {/* ── 저장 버튼 */}
+          {/* 단어 저장 버튼 */}
           <TouchableOpacity
-            style={[styles.saveBtn, saving && styles.saveBtnDisabled]}
+            style={[styles.saveBtn, saving && { backgroundColor: theme.text.light }]}
             onPress={handleSave}
             disabled={saving}
           >
@@ -290,15 +284,12 @@ export default function AddWordScreen() {
   );
 }
 
-function FieldLabel({ label }: { label: string }) {
-  return <Text style={styles.fieldLabel}>{label}</Text>;
+function FieldLabel({ label, theme }: { label: string; theme: any }) {
+  return <Text style={[styles.fieldLabel, { color: theme.text.secondary }]}>{label}</Text>;
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: Colors.background,
-  },
+  safe: { flex: 1 },
   kav: { flex: 1 },
   scroll: { flex: 1 },
   content: {
@@ -307,40 +298,31 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   section: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: Spacing.base,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
     ...Shadow.sm,
     gap: 8,
   },
   fieldLabel: {
     fontSize: FontSizes.sm,
     fontWeight: '700',
-    color: Colors.text.secondary,
     marginBottom: 2,
   },
   input: {
-    backgroundColor: Colors.background,
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
   },
   inputLarge: {
-    backgroundColor: Colors.background,
     borderWidth: 1.5,
-    borderColor: Colors.primary,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.base,
     paddingVertical: Spacing.md,
     fontSize: FontSizes.xl,
     fontWeight: '700',
-    color: Colors.text.primary,
   },
   textarea: {
     minHeight: 96,
@@ -355,11 +337,8 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: FontSizes.base,
     fontWeight: '700',
-    color: Colors.text.primary,
   },
-  formsGrid: {
-    gap: 8,
-  },
+  formsGrid: { gap: 8 },
   formFieldWrap: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -367,21 +346,17 @@ const styles = StyleSheet.create({
   },
   formFieldLabel: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     width: 72,
     flexShrink: 0,
     fontWeight: '500',
   },
   formFieldInput: {
     flex: 1,
-    backgroundColor: Colors.background,
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.md,
     paddingVertical: 8,
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
   },
   synonymInputRow: {
     flexDirection: 'row',
@@ -390,7 +365,6 @@ const styles = StyleSheet.create({
   addBtn: {
     width: 44,
     height: 44,
-    backgroundColor: Colors.primary,
     borderRadius: Radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
@@ -404,8 +378,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: Colors.primaryBg,
-    borderColor: Colors.primaryLight,
     borderWidth: 1,
     borderRadius: Radius.full,
     paddingHorizontal: 10,
@@ -413,7 +385,6 @@ const styles = StyleSheet.create({
   },
   tagText: {
     fontSize: FontSizes.sm,
-    color: Colors.primary,
     fontWeight: '500',
   },
   statusRow: {
@@ -429,9 +400,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
   },
-  statusBtnActive: {
-    borderWidth: 2,
-  },
+  statusBtnActive: { borderWidth: 2 },
   statusBtnText: {
     fontSize: FontSizes.xs,
     fontWeight: '700',
@@ -446,11 +415,8 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.base,
     ...Shadow.md,
   },
-  saveBtnDisabled: {
-    backgroundColor: Colors.text.light,
-  },
   saveBtnText: {
-    fontSize: FontSizes.md,
+    fontSize: FontSizes.base,
     color: '#fff',
     fontWeight: '700',
   },

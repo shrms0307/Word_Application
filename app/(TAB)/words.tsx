@@ -13,12 +13,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import WordCard from '../../src/components/WordCard';
 import { getAllWords } from '../../src/database/wordRepository';
 import {
-  Colors,
   FontSizes,
   Radius,
+  Shadow,
   Spacing,
   StatusLabels,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 import {
   MemorizationStatus,
   MeaningDisplayMode,
@@ -46,6 +47,7 @@ const SORT_OPTIONS: { key: SortOption; label: string }[] = [
 
 export default function WordsScreen() {
   const { settings } = useSettings();
+  const { theme } = useTheme();
   const [words, setWords] = useState<WordListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -81,9 +83,9 @@ export default function WordsScreen() {
 
   const renderEmpty = () => (
     <View style={styles.empty}>
-      <Ionicons name="book-outline" size={56} color={Colors.text.light} />
-      <Text style={styles.emptyTitle}>단어가 없습니다</Text>
-      <Text style={styles.emptySub}>
+      <Ionicons name="book-outline" size={56} color={theme.text.light} />
+      <Text style={[styles.emptyTitle, { color: theme.text.secondary }]}>단어가 없습니다</Text>
+      <Text style={[styles.emptySub, { color: theme.text.light }]}>
         {searchQuery
           ? '검색 결과가 없습니다.'
           : '+ 버튼을 눌러 단어를 추가해 보세요.'}
@@ -92,17 +94,17 @@ export default function WordsScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       {/* 검색창 */}
       <View style={styles.searchRow}>
-        <View style={styles.searchBox}>
-          <Ionicons name="search-outline" size={18} color={Colors.text.light} />
+        <View style={[styles.searchBox, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <Ionicons name="search-outline" size={18} color={theme.text.light} />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: theme.text.primary }]}
             value={searchQuery}
             onChangeText={setSearchQuery}
             placeholder="단어 검색..."
-            placeholderTextColor={Colors.text.light}
+            placeholderTextColor={theme.text.light}
             returnKeyType="search"
             onSubmitEditing={loadWords}
             clearButtonMode="while-editing"
@@ -110,20 +112,24 @@ export default function WordsScreen() {
         </View>
         {/* 정렬 버튼 */}
         <TouchableOpacity
-          style={styles.sortBtn}
+          style={[styles.sortBtn, { backgroundColor: theme.surface, borderColor: theme.border }]}
           onPress={() => setShowSortMenu((v) => !v)}
         >
-          <Ionicons name="funnel-outline" size={18} color={Colors.primary} />
+          <Ionicons name="funnel-outline" size={18} color={theme.primary} />
         </TouchableOpacity>
       </View>
 
       {/* 정렬 드롭다운 */}
       {showSortMenu && (
-        <View style={styles.sortMenu}>
+        <View style={[styles.sortMenu, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           {SORT_OPTIONS.map((o) => (
             <TouchableOpacity
               key={o.key}
-              style={[styles.sortOption, sortBy === o.key && styles.sortOptionActive]}
+              style={[
+                styles.sortOption,
+                { borderBottomColor: theme.borderLight },
+                sortBy === o.key && { backgroundColor: theme.primaryBg },
+              ]}
               onPress={() => {
                 setSortBy(o.key);
                 setShowSortMenu(false);
@@ -132,13 +138,14 @@ export default function WordsScreen() {
               <Text
                 style={[
                   styles.sortOptionText,
-                  sortBy === o.key && styles.sortOptionTextActive,
+                  { color: theme.text.secondary },
+                  sortBy === o.key && { color: theme.primary, fontWeight: '600' },
                 ]}
               >
                 {o.label}
               </Text>
               {sortBy === o.key && (
-                <Ionicons name="checkmark" size={16} color={Colors.primary} />
+                <Ionicons name="checkmark" size={16} color={theme.primary} />
               )}
             </TouchableOpacity>
           ))}
@@ -157,14 +164,16 @@ export default function WordsScreen() {
             <TouchableOpacity
               style={[
                 styles.filterChip,
-                statusFilter === item.key && styles.filterChipActive,
+                { borderColor: theme.border, backgroundColor: theme.surface },
+                statusFilter === item.key && { backgroundColor: theme.primary, borderColor: theme.primary },
               ]}
               onPress={() => setStatusFilter(item.key)}
             >
               <Text
                 style={[
                   styles.filterChipText,
-                  statusFilter === item.key && styles.filterChipTextActive,
+                  { color: theme.text.secondary },
+                  statusFilter === item.key && { color: '#fff', fontWeight: '700' },
                 ]}
               >
                 {item.label}
@@ -189,7 +198,7 @@ export default function WordsScreen() {
 
       {/* 단어 추가 FAB */}
       <TouchableOpacity
-        style={styles.fab}
+        style={[styles.fab, { backgroundColor: theme.primary }]}
         onPress={() => router.push('/word/add')}
         activeOpacity={0.85}
       >
@@ -202,7 +211,6 @@ export default function WordsScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: Colors.background,
   },
   searchRow: {
     flexDirection: 'row',
@@ -215,10 +223,8 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surface,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: Colors.border,
     paddingHorizontal: Spacing.md,
     paddingVertical: 10,
     gap: 8,
@@ -226,25 +232,20 @@ const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
     padding: 0,
   },
   sortBtn: {
     width: 44,
     height: 44,
-    backgroundColor: Colors.surface,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sortMenu: {
     marginHorizontal: Spacing.base,
-    backgroundColor: Colors.surface,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: Colors.border,
     overflow: 'hidden',
     zIndex: 10,
   },
@@ -255,18 +256,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.base,
     paddingVertical: Spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.borderLight,
-  },
-  sortOptionActive: {
-    backgroundColor: Colors.primaryBg,
   },
   sortOptionText: {
     fontSize: FontSizes.base,
-    color: Colors.text.secondary,
-  },
-  sortOptionTextActive: {
-    color: Colors.primary,
-    fontWeight: '600',
   },
   filterRow: {
     paddingBottom: 8,
@@ -280,21 +272,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
-  },
-  filterChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
   },
   filterChipText: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     fontWeight: '500',
-  },
-  filterChipTextActive: {
-    color: '#fff',
-    fontWeight: '700',
   },
   list: {
     paddingTop: Spacing.xs,
@@ -310,11 +291,9 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: FontSizes.lg,
     fontWeight: '700',
-    color: Colors.text.secondary,
   },
   emptySub: {
     fontSize: FontSizes.base,
-    color: Colors.text.light,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
@@ -325,9 +304,8 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    ...require('../../src/constants/colors').Shadow.lg,
+    ...Shadow.lg,
   },
 });

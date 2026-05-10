@@ -7,10 +7,12 @@ import {
   FontSizes,
   PartOfSpeechLabels,
   Radius,
+  Shadow,
   Spacing,
 } from '../constants/colors';
 import { MeaningDisplayMode, WordMeaning } from '../types';
 import { useTTS } from '../hooks/useTTS';
+import { useTheme } from '../context/ThemeContext';
 
 interface Props {
   meanings: WordMeaning[];
@@ -53,19 +55,25 @@ interface ItemProps {
 }
 
 function MeaningItem({ meaning, index, displayMode, onSpeak, isSpeaking }: ItemProps) {
+  const { theme } = useTheme();
+
   const posLabel = meaning.partOfSpeech
     ? (PartOfSpeechLabels[meaning.partOfSpeech] ?? meaning.partOfSpeech)
     : null;
 
   const posColor =
     (Colors.pos as Record<string, string>)[meaning.partOfSpeech] ??
-    Colors.text.secondary;
+    theme.text.secondary;
 
   return (
-    <View style={styles.meaningCard}>
+    <View style={[styles.meaningCard, {
+      backgroundColor: theme.surface,
+      borderLeftColor: theme.primaryLight,
+      borderColor: theme.borderLight,
+    }]}>
       {/* 번호 + 품사 */}
       <View style={styles.meaningHeader}>
-        <View style={styles.indexBadge}>
+        <View style={[styles.indexBadge, { backgroundColor: theme.primary }]}>
           <Text style={styles.indexText}>{index}</Text>
         </View>
         {posLabel && (
@@ -78,15 +86,15 @@ function MeaningItem({ meaning, index, displayMode, onSpeak, isSpeaking }: ItemP
         meaning.koreanMeaning ? (
           <View style={styles.meaningRow}>
             <Text style={styles.korLabel}>한</Text>
-            <Text style={styles.korMeaning}>{meaning.koreanMeaning}</Text>
+            <Text style={[styles.korMeaning, { color: theme.text.primary }]}>{meaning.koreanMeaning}</Text>
           </View>
         ) : null}
 
       {(displayMode === 'english' || displayMode === 'both') &&
         meaning.englishMeaning ? (
           <View style={styles.meaningRow}>
-            <Text style={styles.engLabel}>EX</Text>
-            <Text style={styles.engMeaning}>{meaning.englishMeaning}</Text>
+            <Text style={[styles.engLabel, { backgroundColor: theme.primary }]}>EX</Text>
+            <Text style={[styles.engMeaning, { color: theme.text.secondary }]}>{meaning.englishMeaning}</Text>
             <TTSButton
               text={meaning.englishMeaning}
               onPress={onSpeak}
@@ -101,15 +109,15 @@ function MeaningItem({ meaning, index, displayMode, onSpeak, isSpeaking }: ItemP
       {meaning.exampleSentences.length > 0 && (
         <View style={styles.sentencesWrap}>
           {meaning.exampleSentences.map((s) => (
-            <View key={s.id} style={styles.sentenceCard}>
+            <View key={s.id} style={[styles.sentenceCard, { backgroundColor: theme.surfaceAlt }]}>
               <View style={styles.sentenceRow}>
                 <Ionicons
                   name="chatbubble-outline"
                   size={12}
-                  color={Colors.primary}
+                  color={theme.primary}
                   style={styles.sentenceIcon}
                 />
-                <Text style={styles.sentenceEng} numberOfLines={3}>
+                <Text style={[styles.sentenceEng, { color: theme.text.primary }]} numberOfLines={3}>
                   {s.english}
                 </Text>
                 <TTSButton
@@ -121,7 +129,7 @@ function MeaningItem({ meaning, index, displayMode, onSpeak, isSpeaking }: ItemP
                 />
               </View>
               {s.korean ? (
-                <Text style={styles.sentenceKor}>{s.korean}</Text>
+                <Text style={[styles.sentenceKor, { color: theme.text.secondary }]}>{s.korean}</Text>
               ) : null}
             </View>
           ))}
@@ -136,14 +144,11 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   meaningCard: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.md,
     padding: Spacing.md,
     borderLeftWidth: 3,
-    borderLeftColor: Colors.primaryLight,
-    ...require('../constants/colors').Shadow.sm,
+    ...Shadow.sm,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   meaningHeader: {
     flexDirection: 'row',
@@ -155,7 +160,6 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -192,7 +196,6 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.xs,
     fontWeight: '700',
     color: '#fff',
-    backgroundColor: Colors.primary,
     paddingHorizontal: 4,
     paddingVertical: 1,
     borderRadius: 4,
@@ -202,14 +205,12 @@ const styles = StyleSheet.create({
   },
   korMeaning: {
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
     fontWeight: '500',
     flex: 1,
     lineHeight: 22,
   },
   engMeaning: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     flex: 1,
     lineHeight: 20,
     fontStyle: 'italic',
@@ -222,7 +223,6 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   sentenceCard: {
-    backgroundColor: Colors.surfaceAlt,
     borderRadius: Radius.sm,
     padding: Spacing.sm,
   },
@@ -238,12 +238,10 @@ const styles = StyleSheet.create({
   sentenceEng: {
     flex: 1,
     fontSize: FontSizes.sm,
-    color: Colors.text.primary,
     lineHeight: 19,
   },
   sentenceKor: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     marginTop: 3,
     marginLeft: 16,
     lineHeight: 17,

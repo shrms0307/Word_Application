@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Colors, FontSizes, Radius, Spacing } from '../constants/colors';
+import { FontSizes, Radius, Spacing } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 import { WordFormDetail, WordForms } from '../types';
 
 const FORM_LABELS: { key: keyof WordForms; label: string }[] = [
@@ -21,6 +22,8 @@ interface Props {
 }
 
 export default function WordFormsSection({ forms, formDetails = [] }: Props) {
+  const { theme } = useTheme();
+
   const rows = FORM_LABELS.filter(
     ({ key }) => forms[key] && (forms[key] as string).trim() !== ''
   );
@@ -31,31 +34,31 @@ export default function WordFormsSection({ forms, formDetails = [] }: Props) {
   const detailMap = new Map(formDetails.map((d) => [d.formKey, d]));
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: theme.surfaceAlt }]}>
       {rows.map(({ key, label }) => {
         const detail = detailMap.get(key as string);
         return (
           <View key={key} style={styles.formBlock}>
             {/* 형태 단어 행 */}
             <View style={styles.row}>
-              <Text style={styles.label}>{label}</Text>
-              <Text style={styles.value}>{forms[key] as string}</Text>
+              <Text style={[styles.label, { color: theme.text.light }]}>{label}</Text>
+              <Text style={[styles.value, { color: theme.text.primary }]}>{forms[key] as string}</Text>
             </View>
             {/* 뜻 */}
             {detail?.meaning ? (
-              <Text style={styles.meaning}>{detail.meaning}</Text>
+              <Text style={[styles.meaning, { color: theme.text.secondary }]}>{detail.meaning}</Text>
             ) : null}
             {/* 예문 */}
             {detail?.exampleSentences.map((s, i) => (
               <View key={s.id ?? i} style={styles.exampleBox}>
                 {s.english ? (
-                  <Text style={styles.exampleEn}>
-                    <Text style={styles.exLabel}>EX </Text>
+                  <Text style={[styles.exampleEn, { color: theme.text.primary }]}>
+                    <Text style={[styles.exLabel, { color: theme.primary }]}>EX </Text>
                     {s.english}
                   </Text>
                 ) : null}
                 {s.korean ? (
-                  <Text style={styles.exampleKo}>{s.korean}</Text>
+                  <Text style={[styles.exampleKo, { color: theme.text.secondary }]}>{s.korean}</Text>
                 ) : null}
               </View>
             ))}
@@ -64,8 +67,8 @@ export default function WordFormsSection({ forms, formDetails = [] }: Props) {
       })}
       {otherForms.length > 0 && (
         <View style={styles.row}>
-          <Text style={styles.label}>기타</Text>
-          <Text style={styles.value}>{otherForms.join(', ')}</Text>
+          <Text style={[styles.label, { color: theme.text.light }]}>기타</Text>
+          <Text style={[styles.value, { color: theme.text.primary }]}>{otherForms.join(', ')}</Text>
         </View>
       )}
     </View>
@@ -74,7 +77,6 @@ export default function WordFormsSection({ forms, formDetails = [] }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.surfaceAlt,
     borderRadius: Radius.md,
     padding: Spacing.md,
     gap: 10,
@@ -89,19 +91,16 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: FontSizes.sm,
-    color: Colors.text.light,
     width: 72,
     flexShrink: 0,
   },
   value: {
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
     fontWeight: '600',
     flex: 1,
   },
   meaning: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     marginLeft: 80,
     lineHeight: 20,
   },
@@ -113,16 +112,13 @@ const styles = StyleSheet.create({
   exLabel: {
     fontSize: FontSizes.xs,
     fontWeight: '700',
-    color: Colors.primary,
   },
   exampleEn: {
     fontSize: FontSizes.sm,
-    color: Colors.text.primary,
     lineHeight: 20,
   },
   exampleKo: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     lineHeight: 18,
   },
 });

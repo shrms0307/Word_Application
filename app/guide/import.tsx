@@ -16,6 +16,7 @@ import {
   Shadow,
   Spacing,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 
 // ── JSON 예시
 const JSON_EXAMPLE = `{
@@ -99,6 +100,7 @@ const FIELDS = [
 ];
 
 export default function ImportGuideScreen() {
+  const { theme } = useTheme();
   const [copiedJson, setCopiedJson] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [jsonExpanded, setJsonExpanded] = useState(false);
@@ -117,25 +119,25 @@ export default function ImportGuideScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
         {/* ── 소개 */}
-        <View style={styles.infoCard}>
-          <Ionicons name="information-circle-outline" size={22} color={Colors.primary} />
-          <Text style={styles.infoText}>
+        <View style={[styles.infoCard, { backgroundColor: theme.primaryBg, borderColor: theme.primaryLight }]}>
+          <Ionicons name="information-circle-outline" size={22} color={theme.primary} />
+          <Text style={[styles.infoText, { color: theme.text.secondary }]}>
             JSON 파일을 만들어 단어를 한꺼번에 가져올 수 있습니다.{'\n'}
             ChatGPT, Claude 등 AI에게 아래 프롬프트를 붙여넣어 JSON을 생성한 뒤
-            설정 화면의 <Text style={styles.bold}>가져오기</Text> 버튼을 사용하세요.
+            설정 화면의 <Text style={[styles.bold, { color: theme.primary }]}>가져오기</Text> 버튼을 사용하세요.
           </Text>
         </View>
 
         {/* ── 진행 단계 */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>사용 방법</Text>
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+          <Text style={[styles.cardTitle, { color: theme.text.primary }]}>사용 방법</Text>
           {[
             { step: '1', icon: 'copy-outline', text: '아래 AI 프롬프트를 복사하세요' },
             { step: '2', icon: 'chatbubble-ellipses-outline', text: 'ChatGPT / Claude 등에 붙여넣고 원하는 단어 목록을 추가하세요' },
@@ -143,44 +145,31 @@ export default function ImportGuideScreen() {
             { step: '4', icon: 'settings-outline', text: '앱 설정 → 데이터 가져오기로 파일을 불러오세요' },
           ].map(({ step, icon, text }) => (
             <View key={step} style={styles.stepRow}>
-              <View style={styles.stepBadge}>
+              <View style={[styles.stepBadge, { backgroundColor: theme.primary }]}>
                 <Text style={styles.stepNum}>{step}</Text>
               </View>
-              <Ionicons name={icon as any} size={18} color={Colors.primary} style={styles.stepIcon} />
-              <Text style={styles.stepText}>{text}</Text>
+              <Ionicons name={icon as any} size={18} color={theme.primary} style={styles.stepIcon} />
+              <Text style={[styles.stepText, { color: theme.text.secondary }]}>{text}</Text>
             </View>
           ))}
         </View>
 
         {/* ── AI 프롬프트 */}
-        <View style={styles.card}>
-          <TouchableOpacity
-            style={styles.sectionHeader}
-            onPress={() => setPromptExpanded((v) => !v)}
-          >
-            <Ionicons name="chatbubble-ellipses-outline" size={18} color={Colors.primary} />
-            <Text style={styles.cardTitle}>AI 프롬프트 복사</Text>
-            <Ionicons
-              name={promptExpanded ? 'chevron-up' : 'chevron-down'}
-              size={18}
-              color={Colors.text.light}
-            />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+          <TouchableOpacity style={styles.sectionHeader} onPress={() => setPromptExpanded((v) => !v)}>
+            <Ionicons name="chatbubble-ellipses-outline" size={18} color={theme.primary} />
+            <Text style={[styles.cardTitle, { color: theme.text.primary }]}>AI 프롬프트 복사</Text>
+            <Ionicons name={promptExpanded ? 'chevron-up' : 'chevron-down'} size={18} color={theme.text.light} />
           </TouchableOpacity>
-
           <TouchableOpacity
-            style={[styles.copyBtn, copiedPrompt && styles.copyBtnSuccess]}
+            style={[styles.copyBtn, { borderColor: theme.primary, backgroundColor: theme.primaryBg }, copiedPrompt && styles.copyBtnSuccess]}
             onPress={copyPrompt}
           >
-            <Ionicons
-              name={copiedPrompt ? 'checkmark-circle' : 'copy-outline'}
-              size={18}
-              color={copiedPrompt ? '#fff' : Colors.primary}
-            />
-            <Text style={[styles.copyBtnText, copiedPrompt && styles.copyBtnTextSuccess]}>
+            <Ionicons name={copiedPrompt ? 'checkmark-circle' : 'copy-outline'} size={18} color={copiedPrompt ? '#fff' : theme.primary} />
+            <Text style={[styles.copyBtnText, { color: theme.primary }, copiedPrompt && styles.copyBtnTextSuccess]}>
               {copiedPrompt ? '복사됨!' : '프롬프트 클립보드 복사'}
             </Text>
           </TouchableOpacity>
-
           {promptExpanded && (
             <View style={styles.codeBox}>
               <Text style={styles.codeText}>{AI_PROMPT}</Text>
@@ -189,63 +178,50 @@ export default function ImportGuideScreen() {
         </View>
 
         {/* ── JSON 구조 설명 */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>JSON 필드 설명</Text>
-          <View style={styles.table}>
-            <View style={[styles.tableRow, styles.tableHeader]}>
-              <Text style={[styles.tableCell, styles.tableCellKey, styles.tableHeaderText]}>필드</Text>
-              <Text style={[styles.tableCell, styles.tableCellType, styles.tableHeaderText]}>타입</Text>
-              <Text style={[styles.tableCell, styles.tableCellReq, styles.tableHeaderText]}>필수</Text>
-              <Text style={[styles.tableCell, styles.tableCellDesc, styles.tableHeaderText]}>설명</Text>
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+          <Text style={[styles.cardTitle, { color: theme.text.primary }]}>JSON 필드 설명</Text>
+          <View style={[styles.table, { borderColor: theme.border }]}>
+            <View style={[styles.tableRow, styles.tableHeader, { borderBottomColor: theme.borderLight }]}>
+              <Text style={[styles.tableCell, styles.tableCellKey, styles.tableHeaderText, { color: theme.text.secondary }]}>필드</Text>
+              <Text style={[styles.tableCell, styles.tableCellType, styles.tableHeaderText, { color: theme.text.secondary }]}>타입</Text>
+              <Text style={[styles.tableCell, styles.tableCellReq, styles.tableHeaderText, { color: theme.text.secondary }]}>필수</Text>
+              <Text style={[styles.tableCell, styles.tableCellDesc, styles.tableHeaderText, { color: theme.text.secondary }]}>설명</Text>
             </View>
             {FIELDS.map((f) => (
-              <View key={f.name} style={styles.tableRow}>
-                <Text style={[styles.tableCell, styles.tableCellKey, styles.fieldName]}>{f.name}</Text>
-                <Text style={[styles.tableCell, styles.tableCellType, styles.fieldType]}>{f.type}</Text>
+              <View key={f.name} style={[styles.tableRow, { borderBottomColor: theme.borderLight }]}>
+                <Text style={[styles.tableCell, styles.tableCellKey, styles.fieldName, { color: theme.primary }]}>{f.name}</Text>
+                <Text style={[styles.tableCell, styles.tableCellType, styles.fieldType, { color: theme.text.light }]}>{f.type}</Text>
                 <View style={[styles.tableCell, styles.tableCellReq]}>
                   {f.required ? (
                     <View style={styles.reqBadge}>
                       <Text style={styles.reqText}>필수</Text>
                     </View>
                   ) : (
-                    <Text style={styles.optText}>선택</Text>
+                    <Text style={[styles.optText, { color: theme.text.light }]}>선택</Text>
                   )}
                 </View>
-                <Text style={[styles.tableCell, styles.tableCellDesc, styles.fieldDesc]}>{f.desc}</Text>
+                <Text style={[styles.tableCell, styles.tableCellDesc, styles.fieldDesc, { color: theme.text.secondary }]}>{f.desc}</Text>
               </View>
             ))}
           </View>
         </View>
 
         {/* ── JSON 예시 */}
-        <View style={styles.card}>
-          <TouchableOpacity
-            style={styles.sectionHeader}
-            onPress={() => setJsonExpanded((v) => !v)}
-          >
-            <Ionicons name="code-outline" size={18} color={Colors.primary} />
-            <Text style={styles.cardTitle}>JSON 예시 보기</Text>
-            <Ionicons
-              name={jsonExpanded ? 'chevron-up' : 'chevron-down'}
-              size={18}
-              color={Colors.text.light}
-            />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+          <TouchableOpacity style={styles.sectionHeader} onPress={() => setJsonExpanded((v) => !v)}>
+            <Ionicons name="code-outline" size={18} color={theme.primary} />
+            <Text style={[styles.cardTitle, { color: theme.text.primary }]}>JSON 예시 보기</Text>
+            <Ionicons name={jsonExpanded ? 'chevron-up' : 'chevron-down'} size={18} color={theme.text.light} />
           </TouchableOpacity>
-
           <TouchableOpacity
-            style={[styles.copyBtn, copiedJson && styles.copyBtnSuccess]}
+            style={[styles.copyBtn, { borderColor: theme.primary, backgroundColor: theme.primaryBg }, copiedJson && styles.copyBtnSuccess]}
             onPress={copyJson}
           >
-            <Ionicons
-              name={copiedJson ? 'checkmark-circle' : 'copy-outline'}
-              size={18}
-              color={copiedJson ? '#fff' : Colors.primary}
-            />
-            <Text style={[styles.copyBtnText, copiedJson && styles.copyBtnTextSuccess]}>
+            <Ionicons name={copiedJson ? 'checkmark-circle' : 'copy-outline'} size={18} color={copiedJson ? '#fff' : theme.primary} />
+            <Text style={[styles.copyBtnText, { color: theme.primary }, copiedJson && styles.copyBtnTextSuccess]}>
               {copiedJson ? '복사됨!' : '예시 JSON 복사'}
             </Text>
           </TouchableOpacity>
-
           {jsonExpanded && (
             <View style={styles.codeBox}>
               <Text style={styles.codeText}>{JSON_EXAMPLE}</Text>
@@ -274,7 +250,7 @@ export default function ImportGuideScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
+  safe: { flex: 1 },
   scroll: { flex: 1 },
   content: {
     padding: Spacing.base,
@@ -284,26 +260,21 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: 'row',
     gap: 10,
-    backgroundColor: Colors.primaryBg,
     borderRadius: Radius.md,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.primaryLight,
     alignItems: 'flex-start',
   },
   infoText: {
     flex: 1,
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     lineHeight: 20,
   },
-  bold: { fontWeight: '700', color: Colors.primary },
+  bold: { fontWeight: '700' },
   card: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: Spacing.base,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
     ...Shadow.sm,
     gap: Spacing.sm,
   },
@@ -316,7 +287,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: FontSizes.base,
     fontWeight: '700',
-    color: Colors.text.primary,
   },
   // 단계
   stepRow: {
@@ -346,7 +316,6 @@ const styles = StyleSheet.create({
   stepText: {
     flex: 1,
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     lineHeight: 22,
   },
   // 복사 버튼
@@ -358,8 +327,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: Radius.md,
     borderWidth: 1.5,
-    borderColor: Colors.primary,
-    backgroundColor: Colors.primaryBg,
   },
   copyBtnSuccess: {
     backgroundColor: Colors.success,
@@ -368,7 +335,6 @@ const styles = StyleSheet.create({
   copyBtnText: {
     fontSize: FontSizes.sm,
     fontWeight: '700',
-    color: Colors.primary,
   },
   copyBtnTextSuccess: {
     color: '#fff',
@@ -388,27 +354,21 @@ const styles = StyleSheet.create({
   // 테이블
   table: {
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     overflow: 'hidden',
   },
   tableRow: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: Colors.borderLight,
   },
-  tableHeader: {
-    backgroundColor: Colors.primaryBg,
-  },
+  tableHeader: {},
   tableHeaderText: {
-    color: Colors.primary,
     fontWeight: '700',
   },
   tableCell: {
     paddingVertical: 7,
     paddingHorizontal: 6,
     fontSize: 11,
-    color: Colors.text.secondary,
     alignSelf: 'center',
   },
   tableCellKey: { width: 90 },
@@ -416,12 +376,10 @@ const styles = StyleSheet.create({
   tableCellReq: { width: 38, alignItems: 'center' },
   tableCellDesc: { flex: 1 },
   fieldName: {
-    color: Colors.primary,
     fontWeight: '600',
     fontFamily: 'Courier New',
   },
   fieldType: {
-    color: Colors.text.light,
     fontStyle: 'italic',
     fontSize: 10,
   },
@@ -436,7 +394,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   reqText: { fontSize: 9, color: '#fff', fontWeight: '700' },
-  optText: { fontSize: 10, color: Colors.text.light },
+  optText: { fontSize: 10 },
   // 주의사항
   warningCard: {
     borderColor: '#f5c542',

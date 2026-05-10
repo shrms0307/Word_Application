@@ -29,6 +29,7 @@ import {
   Spacing,
   StatusLabels,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 import {
   MemorizationStatus,
   MeaningDisplayMode,
@@ -42,6 +43,7 @@ export default function WordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { settings } = useSettings();
   const { speak, isSpeaking } = useTTS(settings.ttsRate);
+  const { theme } = useTheme();
 
   const [word, setWord] = useState<WordEntry | null>(null);
   const [loading, setLoading] = useState(true);
@@ -118,16 +120,16 @@ export default function WordDetailScreen() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.loadingText}>불러오는 중...</Text>
+      <View style={[styles.center, { backgroundColor: theme.background }]}>
+        <Text style={[styles.loadingText, { color: theme.text.secondary }]}>불러오는 중...</Text>
       </View>
     );
   }
 
   if (!word) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>단어를 찾을 수 없습니다.</Text>
+      <View style={[styles.center, { backgroundColor: theme.background }]}>
+        <Text style={[styles.errorText, { color: Colors.error }]}>단어를 찾을 수 없습니다.</Text>
       </View>
     );
   }
@@ -137,12 +139,12 @@ export default function WordDetailScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         {/* ── 상단 카드 */}
-        <View style={styles.headerCard}>
+        <View style={[styles.headerCard, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
           <View style={styles.wordRow}>
-            <Text style={styles.wordText}>{word.word}</Text>
+            <Text style={[styles.wordText, { color: theme.text.primary }]}>{word.word}</Text>
             <TTSButton
               text={word.word}
               onPress={speak}
@@ -153,7 +155,7 @@ export default function WordDetailScreen() {
           </View>
 
           {word.pronunciation ? (
-            <Text style={styles.pronunciation}>[{word.pronunciation}]</Text>
+            <Text style={[styles.pronunciation, { color: theme.text.light }]}>[{word.pronunciation}]</Text>
           ) : null}
 
           <StatusBadge status={word.memorizationStatus} />
@@ -186,16 +188,18 @@ export default function WordDetailScreen() {
 
         {/* ── 뜻 표시 모드 토글 */}
         <View style={styles.modeRow}>
-          <Text style={styles.modeLabel}>뜻 표시:</Text>
+          <Text style={[styles.modeLabel, { color: theme.text.secondary }]}>뜻 표시:</Text>
           {(['korean', 'english', 'both'] as MeaningDisplayMode[]).map((m) => (
             <TouchableOpacity
               key={m}
-              style={[styles.modeBtn, displayMode === m && styles.modeBtnActive]}
+              style={[
+                styles.modeBtn,
+                { borderColor: theme.border, backgroundColor: theme.surface },
+                displayMode === m && { backgroundColor: theme.primary, borderColor: theme.primary },
+              ]}
               onPress={() => setDisplayMode(m)}
             >
-              <Text
-                style={[styles.modeBtnText, displayMode === m && styles.modeBtnTextActive]}
-              >
+              <Text style={[styles.modeBtnText, { color: theme.text.secondary }, displayMode === m && { color: '#fff' }]}>
                 {m === 'korean' ? '한국어' : m === 'english' ? 'English' : '둘 다'}
               </Text>
             </TouchableOpacity>
@@ -216,7 +220,7 @@ export default function WordDetailScreen() {
               ttsRate={settings.ttsRate}
             />
           ) : (
-            <Text style={styles.emptySection}>등록된 뜻이 없습니다.</Text>
+            <Text style={[styles.emptySection, { color: theme.text.light }]}>등록된 뜻이 없습니다.</Text>
           )}
         </Section>
 
@@ -255,9 +259,9 @@ export default function WordDetailScreen() {
           onToggle={() => toggleSection('notes')}
         >
           {word.notes.trim() ? (
-            <Text style={styles.notesText}>{word.notes}</Text>
+            <Text style={[styles.notesText, { color: theme.text.primary }]}>{word.notes}</Text>
           ) : (
-            <Text style={styles.emptySection}>메모가 없습니다.</Text>
+            <Text style={[styles.emptySection, { color: theme.text.light }]}>메모가 없습니다.</Text>
           )}
         </Section>
 
@@ -277,15 +281,15 @@ export default function WordDetailScreen() {
         </Section>
 
         {/* ── 학습 통계 */}
-        <View style={styles.statsCard}>
-          <Text style={styles.statsTitle}>학습 통계</Text>
+        <View style={[styles.statsCard, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+          <Text style={[styles.statsTitle, { color: theme.text.secondary }]}>학습 통계</Text>
           <View style={styles.statsRow}>
-            <StatItem label="정답" count={word.studyStats.spellingCorrectCount} color={Colors.success} />
-            <StatItem label="오답" count={word.studyStats.spellingWrongCount} color={Colors.error} />
-            <View style={styles.statDivider} />
+            <StatItem label="정답" count={word.studyStats.spellingCorrectCount} color={Colors.success} labelColor={theme.text.secondary} valueColor={theme.text.primary} />
+            <StatItem label="오답" count={word.studyStats.spellingWrongCount} color={Colors.error} labelColor={theme.text.secondary} valueColor={theme.text.primary} />
+            <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.statItem}>
-              <Text style={styles.statLabel}>마지막 학습</Text>
-              <Text style={styles.statValue}>
+              <Text style={[styles.statLabel, { color: theme.text.secondary }]}>마지막 학습</Text>
+              <Text style={[styles.statValue, { color: theme.text.primary }]}>
                 {word.studyStats.lastStudiedAt
                   ? new Date(word.studyStats.lastStudiedAt).toLocaleDateString('ko-KR')
                   : '-'}
@@ -297,20 +301,20 @@ export default function WordDetailScreen() {
         {/* ── 수정 / 삭제 버튼 */}
         <View style={styles.actionRow}>
           <TouchableOpacity
-            style={styles.editBtn}
+            style={[styles.editBtn, { backgroundColor: theme.primary }]}
             onPress={() => router.push(`/word/edit/${word.id}`)}
           >
             <Ionicons name="pencil-outline" size={18} color="#fff" />
             <Text style={styles.editBtnText}>수정</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
+          <TouchableOpacity style={[styles.deleteBtn, { borderColor: Colors.error, backgroundColor: theme.surface }]} onPress={handleDelete}>
             <Ionicons name="trash-outline" size={18} color={Colors.error} />
-            <Text style={styles.deleteBtnText}>삭제</Text>
+            <Text style={[styles.deleteBtnText, { color: Colors.error }]}>삭제</Text>
           </TouchableOpacity>
         </View>
 
         {/* 등록일 */}
-        <Text style={styles.dateText}>
+        <Text style={[styles.dateText, { color: theme.text.light }]}>
           등록일: {new Date(word.createdAt).toLocaleDateString('ko-KR')}
         </Text>
       </ScrollView>
@@ -332,18 +336,15 @@ function Section({
   expanded: boolean;
   onToggle: () => void;
 }) {
+  const { theme } = useTheme();
   return (
-    <View style={sectionStyles.container}>
+    <View style={[sectionStyles.container, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
       <TouchableOpacity style={sectionStyles.header} onPress={onToggle}>
-        <Ionicons name={icon} size={18} color={Colors.primary} />
-        <Text style={sectionStyles.title}>{title}</Text>
-        <Ionicons
-          name={expanded ? 'chevron-up' : 'chevron-down'}
-          size={18}
-          color={Colors.text.light}
-        />
+        <Ionicons name={icon} size={18} color={theme.primary} />
+        <Text style={[sectionStyles.title, { color: theme.text.primary }]}>{title}</Text>
+        <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={18} color={theme.text.light} />
       </TouchableOpacity>
-      {expanded && <View style={sectionStyles.body}>{children}</View>}
+      {expanded && <View style={[sectionStyles.body, { borderTopColor: theme.borderLight }]}>{children}</View>}
     </View>
   );
 }
@@ -352,24 +353,25 @@ function StatItem({
   label,
   count,
   color,
+  labelColor,
+  valueColor,
 }: {
   label: string;
   count: number;
   color: string;
+  labelColor?: string;
+  valueColor?: string;
 }) {
   return (
     <View style={styles.statItem}>
       <Text style={[styles.statCount, { color }]}>{count}</Text>
-      <Text style={styles.statLabel}>{label}</Text>
+      <Text style={[styles.statLabel, labelColor ? { color: labelColor } : undefined]}>{label}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: Colors.background,
-  },
+  safe: { flex: 1 },
   scroll: { flex: 1 },
   content: {
     padding: Spacing.base,
@@ -381,22 +383,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  loadingText: {
-    fontSize: FontSizes.base,
-    color: Colors.text.secondary,
-  },
-  errorText: {
-    fontSize: FontSizes.base,
-    color: Colors.error,
-  },
+  loadingText: { fontSize: FontSizes.base },
+  errorText: { fontSize: FontSizes.base },
   headerCard: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: Spacing.base,
     ...Shadow.md,
     gap: 8,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   wordRow: {
     flexDirection: 'row',
@@ -406,13 +400,11 @@ const styles = StyleSheet.create({
   wordText: {
     fontSize: FontSizes.xxl,
     fontWeight: '800',
-    color: Colors.text.primary,
     flex: 1,
   },
   ttsBtn: {},
   pronunciation: {
     fontSize: FontSizes.base,
-    color: Colors.text.light,
     fontStyle: 'italic',
   },
   statusRow: {
@@ -445,7 +437,6 @@ const styles = StyleSheet.create({
   },
   modeLabel: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     fontWeight: '600',
     marginRight: 4,
   },
@@ -454,42 +445,27 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
-  },
-  modeBtnActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
   },
   modeBtnText: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     fontWeight: '600',
-  },
-  modeBtnTextActive: {
-    color: '#fff',
   },
   emptySection: {
     fontSize: FontSizes.sm,
-    color: Colors.text.light,
     fontStyle: 'italic',
   },
   notesText: {
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
     lineHeight: 22,
   },
   statsCard: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.md,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   statsTitle: {
     fontSize: FontSizes.sm,
     fontWeight: '700',
-    color: Colors.text.secondary,
     marginBottom: 10,
   },
   statsRow: {
@@ -507,18 +483,15 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     fontWeight: '500',
   },
   statValue: {
     fontSize: FontSizes.sm,
-    color: Colors.text.primary,
     fontWeight: '600',
   },
   statDivider: {
     width: 1,
     height: 32,
-    backgroundColor: Colors.border,
   },
   actionRow: {
     flexDirection: 'row',
@@ -533,7 +506,6 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: Spacing.md,
     borderRadius: Radius.md,
-    backgroundColor: Colors.primary,
   },
   editBtnText: {
     fontSize: FontSizes.base,
@@ -549,28 +521,22 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
     borderRadius: Radius.md,
     borderWidth: 1.5,
-    borderColor: Colors.error,
-    backgroundColor: Colors.surface,
   },
   deleteBtnText: {
     fontSize: FontSizes.base,
-    color: Colors.error,
     fontWeight: '700',
   },
   dateText: {
     fontSize: FontSizes.xs,
-    color: Colors.text.light,
     textAlign: 'center',
   },
 });
 
 const sectionStyles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.md,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.borderLight,
     ...Shadow.sm,
   },
   header: {
@@ -584,11 +550,9 @@ const sectionStyles = StyleSheet.create({
     flex: 1,
     fontSize: FontSizes.base,
     fontWeight: '700',
-    color: Colors.text.primary,
   },
   body: {
     padding: Spacing.base,
     borderTopWidth: 1,
-    borderTopColor: Colors.borderLight,
   },
 });

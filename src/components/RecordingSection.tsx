@@ -14,6 +14,7 @@ import { Colors, FontSizes, Radius, Spacing } from '../constants/colors';
 import { Recording } from '../types';
 import { useRecording } from '../hooks/useRecording';
 import * as WordRepository from '../database/wordRepository';
+import { useTheme } from '../context/ThemeContext';
 
 interface Props {
   wordId: string;
@@ -47,6 +48,7 @@ export default function RecordingSection({
 
   const [activePlayId, setActivePlayId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const { theme } = useTheme();
 
   // 미저장 임시 URI — ref로 관리해 cleanup stale closure 방지
   const pendingUriRef = useRef<string | null>(null);
@@ -226,16 +228,16 @@ export default function RecordingSection({
         </View>
       ) : (
         /* ── 미리보기 (저장 대기) */
-        <View style={styles.previewBox}>
-          <Ionicons name="checkmark-circle-outline" size={32} color={Colors.primary} />
-          <Text style={styles.previewTitle}>녹음 완료</Text>
-          <Text style={styles.previewSub}>저장하거나 다시 녹음하세요</Text>
+        <View style={[styles.previewBox, { backgroundColor: theme.primaryBg, borderColor: theme.primaryLight }]}>
+          <Ionicons name="checkmark-circle-outline" size={32} color={theme.primary} />
+          <Text style={[styles.previewTitle, { color: theme.primary }]}>녹음 완료</Text>
+          <Text style={[styles.previewSub, { color: theme.text.secondary }]}>저장하거나 다시 녹음하세요</Text>
           <View style={styles.previewActions}>
-            <TouchableOpacity style={styles.discardBtn} onPress={handleDiscard} disabled={loading}>
-              <Ionicons name="refresh" size={16} color={Colors.text.secondary} />
-              <Text style={styles.discardBtnText}>다시 녹음</Text>
+            <TouchableOpacity style={[styles.discardBtn, { borderColor: theme.border, backgroundColor: theme.surface }]} onPress={handleDiscard} disabled={loading}>
+              <Ionicons name="refresh" size={16} color={theme.text.secondary} />
+              <Text style={[styles.discardBtnText, { color: theme.text.secondary }]}>다시 녹음</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={loading}>
+            <TouchableOpacity style={[styles.saveBtn, { backgroundColor: theme.primary }]} onPress={handleSave} disabled={loading}>
               {loading ? (
                 <ActivityIndicator size="small" color="#fff" />
               ) : (
@@ -250,25 +252,25 @@ export default function RecordingSection({
       {/* ── 저장된 녹음 목록 */}
       {recordings.length > 0 && (
         <View style={styles.list}>
-          <Text style={styles.listTitle}>저장된 녹음 {recordings.length}개</Text>
+          <Text style={[styles.listTitle, { color: theme.text.light }]}>저장된 녹음 {recordings.length}개</Text>
           {recordings.map((rec, idx) => {
             const playing = activePlayId === rec.id && isPlaying;
             const dateStr = new Date(rec.createdAt).toLocaleDateString('ko-KR');
             return (
-              <View key={rec.id} style={styles.recRow}>
+              <View key={rec.id} style={[styles.recRow, { backgroundColor: theme.surfaceAlt, borderColor: theme.borderLight }]}>
                 <TouchableOpacity
-                  style={[styles.playBtn, playing && styles.playBtnActive]}
+                  style={[styles.playBtn, { backgroundColor: theme.primaryBg, borderColor: theme.primaryLight }, playing && styles.playBtnActive, playing && { backgroundColor: theme.primary, borderColor: theme.primary }]}
                   onPress={() => handlePlay(rec)}
                 >
                   <Ionicons
                     name={playing ? 'pause' : 'play'}
                     size={15}
-                    color={playing ? '#fff' : Colors.primary}
+                    color={playing ? '#fff' : theme.primary}
                   />
                 </TouchableOpacity>
                 <View style={styles.recInfo}>
-                  <Text style={styles.recIndex}>#{recordings.length - idx}</Text>
-                  <Text style={styles.recDate}>{dateStr}</Text>
+                  <Text style={[styles.recIndex, { color: theme.primary }]}>#{recordings.length - idx}</Text>
+                  <Text style={[styles.recDate, { color: theme.text.light }]}>{dateStr}</Text>
                 </View>
                 <TouchableOpacity style={styles.deleteBtn} onPress={() => handleDelete(rec)}>
                   <Ionicons name="trash-outline" size={16} color={Colors.error} />
@@ -280,7 +282,7 @@ export default function RecordingSection({
       )}
 
       {recordings.length === 0 && !isRec && !isPreviewing && (
-        <Text style={styles.emptyText}>아직 저장된 녹음이 없습니다.</Text>
+        <Text style={[styles.emptyText, { color: theme.text.light }]}>아직 저장된 녹음이 없습니다.</Text>
       )}
     </View>
   );
@@ -317,7 +319,6 @@ const styles = StyleSheet.create({
   },
   recLabel: {
     fontSize: FontSizes.sm,
-    color: Colors.text.light,
   },
   recLabelActive: {
     color: Colors.error,
@@ -344,21 +345,17 @@ const styles = StyleSheet.create({
   // ── 미리보기
   previewBox: {
     alignItems: 'center',
-    backgroundColor: Colors.primaryBg,
     borderRadius: Radius.lg,
     padding: Spacing.base,
     gap: 6,
     borderWidth: 1,
-    borderColor: Colors.primaryLight,
   },
   previewTitle: {
     fontSize: FontSizes.base,
     fontWeight: '700',
-    color: Colors.primary,
   },
   previewSub: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     marginBottom: 4,
   },
   previewActions: {
@@ -373,12 +370,9 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: Radius.md,
     borderWidth: 1.5,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
   },
   discardBtnText: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     fontWeight: '600',
   },
   saveBtn: {
@@ -388,7 +382,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingVertical: 9,
     borderRadius: Radius.md,
-    backgroundColor: Colors.primary,
   },
   saveBtnText: {
     fontSize: FontSizes.sm,
@@ -402,7 +395,6 @@ const styles = StyleSheet.create({
   },
   listTitle: {
     fontSize: FontSizes.xs,
-    color: Colors.text.light,
     fontWeight: '600',
     letterSpacing: 0.4,
     marginBottom: 2,
@@ -411,12 +403,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: Colors.surfaceAlt,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   playBtn: {
     width: 30,
@@ -424,14 +414,9 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.primaryBg,
     borderWidth: 1,
-    borderColor: Colors.primaryLight,
   },
-  playBtnActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
+  playBtnActive: {},
   recInfo: {
     flex: 1,
     flexDirection: 'row',
@@ -441,18 +426,15 @@ const styles = StyleSheet.create({
   recIndex: {
     fontSize: FontSizes.sm,
     fontWeight: '700',
-    color: Colors.primary,
   },
   recDate: {
     fontSize: FontSizes.xs,
-    color: Colors.text.light,
   },
   deleteBtn: {
     padding: 6,
   },
   emptyText: {
     fontSize: FontSizes.sm,
-    color: Colors.text.light,
     fontStyle: 'italic',
     textAlign: 'center',
     paddingVertical: Spacing.sm,

@@ -13,6 +13,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import * as Crypto from 'expo-crypto';
 import { Colors, FontSizes, Radius, Spacing } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 import { ExampleSentence, WordFormDetail, WordForms } from '../types';
 
 const FORM_KEYS: { key: keyof WordForms; label: string }[] = [
@@ -40,6 +41,8 @@ export default function WordFormDetailForm({
   onFormsChange,
   onFormDetailsChange,
 }: Props) {
+  const { theme } = useTheme();
+
   // 어떤 formKey가 뜻/예문 입력창을 열고 있는지
   const [expandedKeys, setExpandedKeys] = useState<Set<string>>(
     () =>
@@ -139,25 +142,25 @@ export default function WordFormDetailForm({
           <View key={key} style={styles.formBlock}>
             {/* 형태 단어 행 */}
             <View style={styles.row}>
-              <Text style={styles.keyLabel}>{label}</Text>
+              <Text style={[styles.keyLabel, { color: theme.text.secondary }]}>{label}</Text>
               <TextInput
-                style={styles.formInput}
+                style={[styles.formInput, { backgroundColor: theme.background, borderColor: theme.border, color: theme.text.primary }]}
                 value={formValue}
                 onChangeText={(v) => handleFormValueChange(key as string, v)}
                 placeholder={label}
-                placeholderTextColor={Colors.text.light}
+                placeholderTextColor={theme.text.light}
                 autoCapitalize="none"
               />
               {/* 뜻/예문 토글 버튼 (형태 단어가 있을 때만 표시) */}
               {formValue.trim() ? (
                 <TouchableOpacity
-                  style={[styles.toggleBtn, isExpanded && styles.toggleBtnActive]}
+                  style={[styles.toggleBtn, { borderColor: theme.border, backgroundColor: theme.background }, isExpanded && styles.toggleBtnActive, isExpanded && { borderColor: theme.primary, backgroundColor: theme.primaryBg }]}
                   onPress={() => toggleExpand(key as string)}
                 >
                   <Ionicons
                     name={isExpanded ? 'chevron-up' : 'book-outline'}
                     size={14}
-                    color={isExpanded ? Colors.primary : Colors.text.light}
+                    color={isExpanded ? theme.primary : theme.text.light}
                   />
                 </TouchableOpacity>
               ) : null}
@@ -165,14 +168,14 @@ export default function WordFormDetailForm({
 
             {/* 뜻 + 예문 입력 영역 */}
             {isExpanded && formValue.trim() ? (
-              <View style={styles.detailBox}>
+              <View style={[styles.detailBox, { backgroundColor: theme.surfaceAlt, borderColor: theme.borderLight }]}>
                 {/* 뜻 */}
                 <TextInput
-                  style={styles.meaningInput}
+                  style={[styles.meaningInput, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
                   value={detail?.meaning ?? ''}
                   onChangeText={(v) => handleMeaningChange(key as string, v)}
                   placeholder="이 형태의 뜻 (선택)"
-                  placeholderTextColor={Colors.text.light}
+                  placeholderTextColor={theme.text.light}
                   multiline
                 />
 
@@ -181,13 +184,13 @@ export default function WordFormDetailForm({
                   <View key={s.id} style={styles.exampleBlock}>
                     <View style={styles.exampleRow}>
                       <TextInput
-                        style={[styles.exampleInput, { flex: 1 }]}
+                        style={[styles.exampleInput, { flex: 1, backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
                         value={s.english}
                         onChangeText={(v) =>
                           updateExample(key as string, s.id, 'english', v)
                         }
                         placeholder="영어 예문"
-                        placeholderTextColor={Colors.text.light}
+                        placeholderTextColor={theme.text.light}
                       />
                       <TouchableOpacity
                         onPress={() => removeExample(key as string, s.id)}
@@ -197,24 +200,24 @@ export default function WordFormDetailForm({
                       </TouchableOpacity>
                     </View>
                     <TextInput
-                      style={styles.exampleInput}
+                      style={[styles.exampleInput, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
                       value={s.korean}
                       onChangeText={(v) =>
                         updateExample(key as string, s.id, 'korean', v)
                       }
                       placeholder="한국어 해석"
-                      placeholderTextColor={Colors.text.light}
+                      placeholderTextColor={theme.text.light}
                     />
                   </View>
                 ))}
 
                 {/* 예문 추가 버튼 */}
                 <TouchableOpacity
-                  style={styles.addExBtn}
+                  style={[styles.addExBtn, { borderColor: theme.primaryLight, backgroundColor: theme.primaryBg }]}
                   onPress={() => addExample(key as string)}
                 >
-                  <Ionicons name="add" size={14} color={Colors.primary} />
-                  <Text style={styles.addExText}>예문 추가</Text>
+                  <Ionicons name="add" size={14} color={theme.primary} />
+                  <Text style={[styles.addExText, { color: theme.primary }]}>예문 추가</Text>
                 </TouchableOpacity>
               </View>
             ) : null}
@@ -239,21 +242,17 @@ const styles = StyleSheet.create({
   },
   keyLabel: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     width: 68,
     flexShrink: 0,
     fontWeight: '500',
   },
   formInput: {
     flex: 1,
-    backgroundColor: Colors.background,
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.md,
     paddingVertical: 7,
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
   },
   toggleBtn: {
     width: 30,
@@ -262,31 +261,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: Radius.sm,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.background,
   },
-  toggleBtnActive: {
-    borderColor: Colors.primary,
-    backgroundColor: Colors.primaryBg,
-  },
+  toggleBtnActive: {},
   detailBox: {
     marginLeft: 74,
-    backgroundColor: Colors.surfaceAlt,
     borderRadius: Radius.sm,
     padding: Spacing.sm,
     gap: 6,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   meaningInput: {
-    backgroundColor: Colors.surface,
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 6,
     fontSize: FontSizes.sm,
-    color: Colors.text.primary,
     minHeight: 36,
   },
   exampleBlock: {
@@ -298,14 +287,11 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   exampleInput: {
-    backgroundColor: Colors.surface,
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.sm,
     paddingVertical: 5,
     fontSize: FontSizes.sm,
-    color: Colors.text.primary,
   },
   removeBtn: {
     padding: 2,
@@ -319,12 +305,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: Radius.sm,
     borderWidth: 1,
-    borderColor: Colors.primaryLight,
-    backgroundColor: Colors.primaryBg,
   },
   addExText: {
     fontSize: FontSizes.xs,
-    color: Colors.primary,
     fontWeight: '600',
   },
 });

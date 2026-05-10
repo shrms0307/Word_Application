@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, FontSizes, Radius, Spacing } from '../constants/colors';
+import { FontSizes, Radius, Spacing } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 
 interface Props {
   synonyms: string[];
@@ -9,6 +10,8 @@ interface Props {
 }
 
 export default function SynonymTags({ synonyms, onPressSynonym }: Props) {
+  const { theme } = useTheme();
+
   if (synonyms.length === 0) return null;
 
   return (
@@ -16,16 +19,16 @@ export default function SynonymTags({ synonyms, onPressSynonym }: Props) {
       {synonyms.map((s, i) => (
         <TouchableOpacity
           key={i}
-          style={styles.tag}
+          style={[styles.tag, { backgroundColor: theme.primaryBg, borderColor: theme.primaryLight }]}
           onPress={() => onPressSynonym?.(s)}
           activeOpacity={0.7}
         >
-          <Text style={styles.tagText}>{s}</Text>
+          <Text style={[styles.tagText, { color: theme.primary }]}>{s}</Text>
           {onPressSynonym && (
             <Ionicons
               name="arrow-forward"
               size={11}
-              color={Colors.primary}
+              color={theme.primary}
               style={styles.arrow}
             />
           )}
@@ -44,8 +47,6 @@ const styles = StyleSheet.create({
   tag: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.primaryBg,
-    borderColor: Colors.primaryLight,
     borderWidth: 1,
     borderRadius: Radius.full,
     paddingHorizontal: Spacing.sm,
@@ -53,7 +54,6 @@ const styles = StyleSheet.create({
   },
   tagText: {
     fontSize: FontSizes.sm,
-    color: Colors.primary,
     fontWeight: '500',
   },
   arrow: {

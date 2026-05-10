@@ -17,6 +17,7 @@ import {
   Shadow,
   Spacing,
 } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 import { MeaningDisplayMode, WordListItem } from '../types';
 import { useTTS } from '../hooks/useTTS';
 
@@ -28,6 +29,7 @@ interface Props {
 
 export default function WordCard({ item, displayMode, ttsRate = 0.85 }: Props) {
   const { speak, isSpeaking } = useTTS(ttsRate);
+  const { theme } = useTheme();
 
   const handlePress = () => {
     router.push(`/study/${item.id}`);
@@ -48,14 +50,14 @@ export default function WordCard({ item, displayMode, ttsRate = 0.85 }: Props) {
 
   return (
     <TouchableOpacity
-      style={styles.card}
+      style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}
       onPress={handlePress}
       activeOpacity={0.75}
     >
       {/* 상단: 단어 + TTS + 상태 */}
       <View style={styles.header}>
         <View style={styles.wordRow}>
-          <Text style={styles.word} numberOfLines={1}>
+          <Text style={[styles.word, { color: theme.text.primary }]} numberOfLines={1}>
             {item.word}
           </Text>
           <TTSButton
@@ -71,13 +73,13 @@ export default function WordCard({ item, displayMode, ttsRate = 0.85 }: Props) {
 
       {/* 발음 */}
       {item.pronunciation ? (
-        <Text style={styles.pronunciation}>[{item.pronunciation}]</Text>
+        <Text style={[styles.pronunciation, { color: theme.text.light }]}>[{item.pronunciation}]</Text>
       ) : null}
 
       {/* 품사 */}
       {posLabel ? (
         <View style={styles.posWrap}>
-          <Text style={[styles.pos, { color: getPosColor(item.firstPartOfSpeech) }]}>
+          <Text style={[styles.pos, { color: getPosColor(item.firstPartOfSpeech, theme.text.secondary) }]}>
             {posLabel}
           </Text>
         </View>
@@ -85,31 +87,29 @@ export default function WordCard({ item, displayMode, ttsRate = 0.85 }: Props) {
 
       {/* 뜻 */}
       {meaningLine ? (
-        <Text style={styles.meaning} numberOfLines={2}>
+        <Text style={[styles.meaning, { color: theme.text.secondary }]} numberOfLines={2}>
           {meaningLine}
         </Text>
       ) : (
-        <Text style={styles.noMeaning}>뜻이 없습니다</Text>
+        <Text style={[styles.noMeaning, { color: theme.text.light }]}>뜻이 없습니다</Text>
       )}
     </TouchableOpacity>
   );
 }
 
-function getPosColor(pos?: string): string {
-  if (!pos) return Colors.text.secondary;
-  return (Colors.pos as Record<string, string>)[pos] ?? Colors.text.secondary;
+function getPosColor(pos?: string, fallback?: string): string {
+  if (!pos) return fallback ?? '#9BA3BA';
+  return (Colors.pos as Record<string, string>)[pos] ?? (fallback ?? '#9BA3BA');
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: Spacing.base,
     marginHorizontal: Spacing.base,
     marginBottom: Spacing.sm,
     ...Shadow.sm,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   header: {
     flexDirection: 'row',
@@ -126,7 +126,6 @@ const styles = StyleSheet.create({
   word: {
     fontSize: FontSizes.lg,
     fontWeight: '700',
-    color: Colors.text.primary,
     marginRight: 6,
     flexShrink: 1,
   },
@@ -135,7 +134,6 @@ const styles = StyleSheet.create({
   },
   pronunciation: {
     fontSize: FontSizes.sm,
-    color: Colors.text.light,
     marginBottom: 4,
   },
   posWrap: {
@@ -149,12 +147,10 @@ const styles = StyleSheet.create({
   },
   meaning: {
     fontSize: FontSizes.base,
-    color: Colors.text.secondary,
     lineHeight: 20,
   },
   noMeaning: {
     fontSize: FontSizes.sm,
-    color: Colors.text.light,
     fontStyle: 'italic',
   },
 });

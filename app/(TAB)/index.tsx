@@ -19,11 +19,13 @@ import {
   Spacing,
   StatusLabels,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 import { AppStats, MemorizationStatus } from '../../src/types';
 
 export default function HomeScreen() {
   const [stats, setStats] = useState<AppStats | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const { theme } = useTheme();
 
   const loadStats = useCallback(async () => {
     try {
@@ -48,67 +50,36 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.primary} />
         }
       >
         {/* 총계 카드 */}
-        <View style={styles.totalCard}>
+        <View style={[styles.totalCard, { backgroundColor: theme.primary }]}>
           <Text style={styles.totalLabel}>전체 단어</Text>
           <Text style={styles.totalCount}>{stats?.total ?? 0}</Text>
           <Text style={styles.totalSub}>오늘 학습한 단어: {stats?.studiedToday ?? 0}개</Text>
         </View>
 
         {/* 상태별 통계 그리드 */}
-        <Text style={styles.sectionTitle}>암기 현황</Text>
+        <Text style={[styles.sectionTitle, { color: theme.text.primary }]}>암기 현황</Text>
         <View style={styles.grid}>
-          <StatCard
-            status="memorized"
-            count={stats?.memorized ?? 0}
-            total={stats?.total ?? 1}
-          />
-          <StatCard
-            status="confused"
-            count={stats?.confused ?? 0}
-            total={stats?.total ?? 1}
-          />
-          <StatCard
-            status="wrong"
-            count={stats?.wrong ?? 0}
-            total={stats?.total ?? 1}
-          />
-          <StatCard
-            status="notStarted"
-            count={stats?.notStarted ?? 0}
-            total={stats?.total ?? 1}
-          />
+          <StatCard status="memorized" count={stats?.memorized ?? 0} total={stats?.total ?? 1} />
+          <StatCard status="confused"  count={stats?.confused ?? 0}  total={stats?.total ?? 1} />
+          <StatCard status="wrong"     count={stats?.wrong ?? 0}     total={stats?.total ?? 1} />
+          <StatCard status="notStarted" count={stats?.notStarted ?? 0} total={stats?.total ?? 1} />
         </View>
 
         {/* 빠른 실행 버튼 */}
-        <Text style={styles.sectionTitle}>바로가기</Text>
+        <Text style={[styles.sectionTitle, { color: theme.text.primary }]}>바로가기</Text>
         <View style={styles.shortcuts}>
-          <ShortcutBtn
-            icon="add-circle"
-            label="단어 추가"
-            color={Colors.primary}
-            onPress={() => router.push('/word/add')}
-          />
-          <ShortcutBtn
-            icon="book"
-            label="단어 목록"
-            color="#00897B"
-            onPress={() => router.push('/words')}
-          />
-          <ShortcutBtn
-            icon="pencil"
-            label="스펠링 연습"
-            color="#F57C00"
-            onPress={() => router.push('/spelling')}
-          />
+          <ShortcutBtn icon="add-circle" label="단어 추가" color={theme.primary} onPress={() => router.push('/word/add')} theme={theme} />
+          <ShortcutBtn icon="book"       label="단어 목록" color="#00897B"      onPress={() => router.push('/words')} theme={theme} />
+          <ShortcutBtn icon="pencil"     label="스펠링 연습" color="#F57C00"    onPress={() => router.push('/spelling')} theme={theme} />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -148,18 +119,20 @@ function ShortcutBtn({
   label,
   color,
   onPress,
+  theme,
 }: {
   icon: any;
   label: string;
   color: string;
   onPress: () => void;
+  theme: any;
 }) {
   return (
     <TouchableOpacity style={styles.shortcutBtn} onPress={onPress} activeOpacity={0.75}>
       <View style={[styles.shortcutIcon, { backgroundColor: color }]}>
         <Ionicons name={icon} size={28} color="#fff" />
       </View>
-      <Text style={styles.shortcutLabel}>{label}</Text>
+      <Text style={[styles.shortcutLabel, { color: theme.text.secondary }]}>{label}</Text>
     </TouchableOpacity>
   );
 }
@@ -167,7 +140,6 @@ function ShortcutBtn({
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: Colors.background,
   },
   scroll: {
     flex: 1,
@@ -177,7 +149,6 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   totalCard: {
-    backgroundColor: Colors.primary,
     borderRadius: Radius.lg,
     padding: Spacing.xl,
     marginBottom: Spacing.lg,
@@ -203,7 +174,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: FontSizes.md,
     fontWeight: '700',
-    color: Colors.text.primary,
     marginBottom: Spacing.sm,
     marginTop: 4,
   },
@@ -268,7 +238,6 @@ const styles = StyleSheet.create({
   shortcutLabel: {
     fontSize: FontSizes.sm,
     fontWeight: '600',
-    color: Colors.text.secondary,
     textAlign: 'center',
   },
 });

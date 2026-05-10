@@ -3,6 +3,7 @@ import {
   Alert,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TouchableOpacity,
   View,
@@ -14,15 +15,16 @@ import { useSettings } from '../../src/hooks/useSettings';
 import { exportToJSON, importFromJSON } from '../../src/utils/exportUtils';
 import { clearAllData } from '../../src/database/wordRepository';
 import {
-  Colors,
   FontSizes,
   Radius,
   Spacing,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 import { MeaningDisplayMode } from '../../src/types';
 
 export default function SettingsScreen() {
   const { settings, updateSettings } = useSettings();
+  const { theme, isDark, toggleDark } = useTheme();
   const [exporting, setExporting] = useState(false);
   const [importing, setImporting] = useState(false);
 
@@ -92,11 +94,36 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+
+        {/* ── 화면 모드 */}
+        <SectionHeader title="화면 모드" theme={theme} />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
+          <View style={styles.optionRow}>
+            <View style={[styles.actionIcon, { backgroundColor: isDark ? '#2A2D40' : '#F3E5F5' }]}>
+              <Ionicons name={isDark ? 'moon' : 'sunny-outline'} size={20} color={isDark ? '#7986CB' : '#FF8F00'} />
+            </View>
+            <View style={styles.optionInfo}>
+              <Text style={[styles.optionLabel, { color: theme.text.primary }]}>
+                {isDark ? '야간 모드' : '주간 모드'}
+              </Text>
+              <Text style={[styles.optionDesc, { color: theme.text.light }]}>
+                {isDark ? '눈에 편안한 어두운 화면' : '밝은 화면으로 보기'}
+              </Text>
+            </View>
+            <Switch
+              value={isDark}
+              onValueChange={toggleDark}
+              trackColor={{ false: theme.border, true: theme.primary }}
+              thumbColor={isDark ? '#fff' : '#fff'}
+            />
+          </View>
+        </View>
+
         {/* ── 뜻 표시 방식 */}
-        <SectionHeader title="뜻 표시 방식" />
-        <View style={styles.card}>
+        <SectionHeader title="뜻 표시 방식" theme={theme} />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
           {([
             { key: 'korean', label: '한국어 뜻', desc: '한국어 뜻만 표시' },
             { key: 'english', label: 'English', desc: '영어 뜻만 표시' },
@@ -107,16 +134,16 @@ export default function SettingsScreen() {
                 key={item.key}
                 style={[
                   styles.optionRow,
-                  idx < arr.length - 1 && styles.divider,
+                  idx < arr.length - 1 && [styles.divider, { borderTopColor: theme.borderLight }],
                 ]}
                 onPress={() => setDisplayMode(item.key)}
               >
                 <View style={styles.optionInfo}>
-                  <Text style={styles.optionLabel}>{item.label}</Text>
-                  <Text style={styles.optionDesc}>{item.desc}</Text>
+                  <Text style={[styles.optionLabel, { color: theme.text.primary }]}>{item.label}</Text>
+                  <Text style={[styles.optionDesc, { color: theme.text.light }]}>{item.desc}</Text>
                 </View>
                 {settings.meaningDisplayMode === item.key && (
-                  <Ionicons name="checkmark-circle" size={22} color={Colors.primary} />
+                  <Ionicons name="checkmark-circle" size={22} color={theme.primary} />
                 )}
               </TouchableOpacity>
             )
@@ -124,16 +151,16 @@ export default function SettingsScreen() {
         </View>
 
         {/* ── TTS 속도 */}
-        <SectionHeader title="TTS 속도" />
-        <View style={styles.card}>
+        <SectionHeader title="TTS 속도" theme={theme} />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
           <View style={styles.sliderRow}>
-            <Ionicons name="turtle-outline" size={18} color={Colors.text.light} />
-            <Text style={styles.sliderValue}>
+            <Ionicons name="walk-outline" size={18} color={theme.text.light} />
+            <Text style={[styles.sliderValue, { color: theme.primary }]}>
               {(settings.ttsRate * 100).toFixed(0)}%
             </Text>
-            <Ionicons name="flash-outline" size={18} color={Colors.text.light} />
+            <Ionicons name="flash-outline" size={18} color={theme.text.light} />
           </View>
-          <Text style={styles.sliderLabel}>
+          <Text style={[styles.sliderLabel, { color: theme.text.secondary }]}>
             {settings.ttsRate < 0.6
               ? '느리게'
               : settings.ttsRate < 1.0
@@ -146,13 +173,15 @@ export default function SettingsScreen() {
                 key={rate}
                 style={[
                   styles.presetBtn,
-                  Math.abs(settings.ttsRate - rate) < 0.05 && styles.presetBtnActive,
+                  { borderColor: theme.border },
+                  Math.abs(settings.ttsRate - rate) < 0.05 && { backgroundColor: theme.primary, borderColor: theme.primary },
                 ]}
                 onPress={() => updateSettings({ ttsRate: rate })}
               >
                 <Text
                   style={[
                     styles.presetBtnText,
+                    { color: theme.text.secondary },
                     Math.abs(settings.ttsRate - rate) < 0.05 && styles.presetBtnTextActive,
                   ]}
                 >
@@ -164,58 +193,62 @@ export default function SettingsScreen() {
         </View>
 
         {/* ── 데이터 관리 */}
-        <SectionHeader title="데이터 관리" />
-        <View style={styles.card}>
+        <SectionHeader title="데이터 관리" theme={theme} />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
           <ActionRow
             icon="share-outline"
             label="데이터 내보내기"
             desc="단어장을 JSON 파일로 내보냅니다"
             onPress={handleExport}
             loading={exporting}
-            color={Colors.info}
+            color={theme.info}
+            theme={theme}
           />
-          <View style={styles.divider} />
+          <View style={[styles.divider, { borderTopColor: theme.borderLight }]} />
           <ActionRow
             icon="download-outline"
             label="데이터 가져오기"
             desc="JSON 파일에서 단어를 가져옵니다"
             onPress={handleImport}
             loading={importing}
-            color={Colors.success}
+            color={theme.success}
+            theme={theme}
           />
-          <View style={styles.divider} />
+          <View style={[styles.divider, { borderTopColor: theme.borderLight }]} />
           <ActionRow
             icon="sparkles-outline"
             label="AI 연동 JSON 가이드"
             desc="AI로 JSON 생성하는 방법 보기"
             onPress={() => router.push('/guide/import')}
-            color={Colors.primary}
+            color={theme.primary}
+            theme={theme}
           />
-          <View style={styles.divider} />
+          <View style={[styles.divider, { borderTopColor: theme.borderLight }]} />
           <ActionRow
             icon="trash-outline"
             label="전체 데이터 초기화"
             desc="모든 단어와 학습 기록을 삭제합니다"
             onPress={handleClear}
-            color={Colors.error}
+            color={theme.error}
+            theme={theme}
             destructive
           />
         </View>
 
         {/* ── 앱 정보 */}
-        <SectionHeader title="앱 정보" />
-        <View style={styles.card}>
+        <SectionHeader title="앱 정보" theme={theme} />
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>버전</Text>
-            <Text style={styles.infoValue}>1.0.0</Text>
+            <Text style={[styles.infoLabel, { color: theme.text.secondary }]}>버전</Text>
+            <Text style={[styles.infoValue, { color: theme.text.primary }]}>1.0.0</Text>
           </View>
-          <View style={[styles.infoRow, styles.divider]}>
-            <Text style={styles.infoLabel}>저장 방식</Text>
-            <Text style={styles.infoValue}>로컬 SQLite</Text>
+          <View style={[styles.infoRow, styles.divider, { borderTopColor: theme.borderLight }]}>
+            <Text style={[styles.infoLabel, { color: theme.text.secondary }]}>저장 방식</Text>
+            <Text style={[styles.infoValue, { color: theme.text.primary }]}>로컬 SQLite</Text>
           </View>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>플랫폼</Text>
-            <Text style={styles.infoValue}>iOS / Android</Text>
+            <Text style={[styles.infoLabel, { color: theme.text.secondary }]}>플랫폼</Text>
+            <Text style={[styles.infoValue, { color: theme.text.primary }]}>iOS / Android</Text>
           </View>
         </View>
       </ScrollView>
@@ -223,9 +256,9 @@ export default function SettingsScreen() {
   );
 }
 
-function SectionHeader({ title }: { title: string }) {
+function SectionHeader({ title, theme }: { title: string; theme: any }) {
   return (
-    <Text style={styles.sectionHeader}>{title}</Text>
+    <Text style={[styles.sectionHeader, { color: theme.text.secondary }]}>{title}</Text>
   );
 }
 
@@ -237,6 +270,7 @@ function ActionRow({
   loading,
   color,
   destructive,
+  theme,
 }: {
   icon: any;
   label: string;
@@ -245,19 +279,20 @@ function ActionRow({
   loading?: boolean;
   color: string;
   destructive?: boolean;
+  theme: any;
 }) {
   return (
     <TouchableOpacity style={styles.actionRow} onPress={onPress} disabled={loading}>
-      <View style={[styles.actionIcon, { backgroundColor: `${color}20` }]}>
+      <View style={[styles.actionIcon, { backgroundColor: `${color}25` }]}>
         <Ionicons name={icon} size={20} color={color} />
       </View>
       <View style={styles.actionInfo}>
-        <Text style={[styles.actionLabel, destructive && { color: Colors.error }]}>
+        <Text style={[styles.actionLabel, { color: destructive ? theme.error : theme.text.primary }]}>
           {loading ? '처리 중...' : label}
         </Text>
-        <Text style={styles.actionDesc}>{desc}</Text>
+        <Text style={[styles.actionDesc, { color: theme.text.light }]}>{desc}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={16} color={Colors.text.light} />
+      <Ionicons name="chevron-forward" size={16} color={theme.text.light} />
     </TouchableOpacity>
   );
 }
@@ -265,7 +300,6 @@ function ActionRow({
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: Colors.background,
   },
   scroll: { flex: 1 },
   content: {
@@ -275,7 +309,6 @@ const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: FontSizes.sm,
     fontWeight: '700',
-    color: Colors.text.secondary,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     marginBottom: 8,
@@ -283,11 +316,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   card: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   optionRow: {
     flexDirection: 'row',
@@ -297,17 +328,14 @@ const styles = StyleSheet.create({
   },
   divider: {
     borderTopWidth: 1,
-    borderTopColor: Colors.borderLight,
   },
   optionInfo: { flex: 1 },
   optionLabel: {
     fontSize: FontSizes.base,
     fontWeight: '600',
-    color: Colors.text.primary,
   },
   optionDesc: {
     fontSize: FontSizes.xs,
-    color: Colors.text.light,
     marginTop: 2,
   },
   sliderRow: {
@@ -321,13 +349,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: FontSizes.md,
     fontWeight: '700',
-    color: Colors.primary,
     textAlign: 'center',
   },
   sliderLabel: {
     textAlign: 'center',
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     paddingBottom: 4,
   },
   ttsPresets: {
@@ -342,16 +368,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: Radius.sm,
     borderWidth: 1,
-    borderColor: Colors.border,
     alignItems: 'center',
-  },
-  presetBtnActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
   },
   presetBtnText: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     fontWeight: '600',
   },
   presetBtnTextActive: {
@@ -374,11 +394,9 @@ const styles = StyleSheet.create({
   actionLabel: {
     fontSize: FontSizes.base,
     fontWeight: '600',
-    color: Colors.text.primary,
   },
   actionDesc: {
     fontSize: FontSizes.xs,
-    color: Colors.text.light,
     marginTop: 2,
   },
   infoRow: {
@@ -389,11 +407,9 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: FontSizes.base,
-    color: Colors.text.secondary,
   },
   infoValue: {
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
     fontWeight: '600',
   },
 });

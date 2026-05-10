@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Radius } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 
 interface Props {
   text: string;
@@ -27,7 +28,8 @@ export default function TTSButton({
   style,
   color,
 }: Props) {
-  const iconColor = color ?? Colors.primary;
+  const { theme } = useTheme();
+  const iconColor = color ?? theme.primary;
 
   return (
     <TouchableOpacity

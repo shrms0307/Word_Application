@@ -16,6 +16,7 @@ import {
   Radius,
   Spacing,
 } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 import { ExampleSentence, WordMeaning } from '../types';
 
 interface Props {
@@ -24,6 +25,8 @@ interface Props {
 }
 
 export default function MeaningForm({ meanings, onChange }: Props) {
+  const { theme } = useTheme();
+
   // ── 의미 추가
   const addMeaning = () => {
     const newMeaning: WordMeaning = {
@@ -105,13 +108,13 @@ export default function MeaningForm({ meanings, onChange }: Props) {
   return (
     <View>
       {meanings.map((meaning, idx) => (
-        <View key={meaning.id} style={styles.meaningBlock}>
+        <View key={meaning.id} style={[styles.meaningBlock, { backgroundColor: theme.surfaceAlt, borderColor: theme.border }]}>
           {/* 헤더 */}
           <View style={styles.meaningHeader}>
-            <View style={styles.indexBadge}>
+            <View style={[styles.indexBadge, { backgroundColor: theme.primary }]}>
               <Text style={styles.indexText}>{idx + 1}</Text>
             </View>
-            <Text style={styles.meaningTitle}>의미 {idx + 1}</Text>
+            <Text style={[styles.meaningTitle, { color: theme.text.primary }]}>의미 {idx + 1}</Text>
             <TouchableOpacity
               onPress={() => removeMeaning(meaning.id)}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -121,7 +124,7 @@ export default function MeaningForm({ meanings, onChange }: Props) {
           </View>
 
           {/* 품사 선택 */}
-          <Text style={styles.fieldLabel}>품사</Text>
+          <Text style={[styles.fieldLabel, { color: theme.text.secondary }]}>품사</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -133,13 +136,16 @@ export default function MeaningForm({ meanings, onChange }: Props) {
                 key={p.key}
                 style={[
                   styles.posChip,
+                  { borderColor: theme.border, backgroundColor: theme.surface },
                   meaning.partOfSpeech === p.key && styles.posChipActive,
+                  meaning.partOfSpeech === p.key && { backgroundColor: theme.primary, borderColor: theme.primary },
                 ]}
                 onPress={() => updateMeaning(meaning.id, 'partOfSpeech', p.key)}
               >
                 <Text
                   style={[
                     styles.posChipText,
+                    { color: theme.text.secondary },
                     meaning.partOfSpeech === p.key && styles.posChipTextActive,
                   ]}
                 >
@@ -150,35 +156,35 @@ export default function MeaningForm({ meanings, onChange }: Props) {
           </ScrollView>
 
           {/* 한국어 뜻 */}
-          <Text style={styles.fieldLabel}>한국어 뜻</Text>
+          <Text style={[styles.fieldLabel, { color: theme.text.secondary }]}>한국어 뜻</Text>
           <TextInput
-            style={styles.input}
+            style={[styles.input, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
             value={meaning.koreanMeaning}
             onChangeText={(v) => updateMeaning(meaning.id, 'koreanMeaning', v)}
             placeholder="예: 달리다, 운영하다"
-            placeholderTextColor={Colors.text.light}
+            placeholderTextColor={theme.text.light}
           />
 
           {/* 영어 뜻 */}
-          <Text style={styles.fieldLabel}>영어 뜻</Text>
+          <Text style={[styles.fieldLabel, { color: theme.text.secondary }]}>영어 뜻</Text>
           <TextInput
-            style={styles.input}
+            style={[styles.input, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
             value={meaning.englishMeaning}
             onChangeText={(v) => updateMeaning(meaning.id, 'englishMeaning', v)}
             placeholder="예: to move quickly on foot"
-            placeholderTextColor={Colors.text.light}
+            placeholderTextColor={theme.text.light}
           />
 
           {/* 예문 */}
           {meaning.exampleSentences.map((s) => (
-            <View key={s.id} style={styles.sentenceBlock}>
+            <View key={s.id} style={[styles.sentenceBlock, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}>
               <View style={styles.sentenceHeader}>
                 <Ionicons
                   name="chatbubble-outline"
                   size={14}
-                  color={Colors.primary}
+                  color={theme.primary}
                 />
-                <Text style={styles.sentenceTitle}>예문</Text>
+                <Text style={[styles.sentenceTitle, { color: theme.primary }]}>예문</Text>
                 <TouchableOpacity
                   onPress={() => removeSentence(meaning.id, s.id)}
                   hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -187,22 +193,22 @@ export default function MeaningForm({ meanings, onChange }: Props) {
                 </TouchableOpacity>
               </View>
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
                 value={s.english}
                 onChangeText={(v) =>
                   updateSentence(meaning.id, s.id, 'english', v)
                 }
                 placeholder="영어 예문"
-                placeholderTextColor={Colors.text.light}
+                placeholderTextColor={theme.text.light}
               />
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary }]}
                 value={s.korean}
                 onChangeText={(v) =>
                   updateSentence(meaning.id, s.id, 'korean', v)
                 }
                 placeholder="한국어 해석"
-                placeholderTextColor={Colors.text.light}
+                placeholderTextColor={theme.text.light}
               />
             </View>
           ))}
@@ -212,16 +218,16 @@ export default function MeaningForm({ meanings, onChange }: Props) {
             style={styles.addSubBtn}
             onPress={() => addSentence(meaning.id)}
           >
-            <Ionicons name="add-circle-outline" size={16} color={Colors.primary} />
-            <Text style={styles.addSubBtnText}>예문 추가</Text>
+            <Ionicons name="add-circle-outline" size={16} color={theme.primary} />
+            <Text style={[styles.addSubBtnText, { color: theme.primary }]}>예문 추가</Text>
           </TouchableOpacity>
         </View>
       ))}
 
       {/* 의미 추가 버튼 */}
-      <TouchableOpacity style={styles.addMeaningBtn} onPress={addMeaning}>
-        <Ionicons name="add-circle" size={18} color={Colors.primary} />
-        <Text style={styles.addMeaningText}>뜻 추가</Text>
+      <TouchableOpacity style={[styles.addMeaningBtn, { borderColor: theme.primary }]} onPress={addMeaning}>
+        <Ionicons name="add-circle" size={18} color={theme.primary} />
+        <Text style={[styles.addMeaningText, { color: theme.primary }]}>뜻 추가</Text>
       </TouchableOpacity>
     </View>
   );
@@ -229,12 +235,10 @@ export default function MeaningForm({ meanings, onChange }: Props) {
 
 const styles = StyleSheet.create({
   meaningBlock: {
-    backgroundColor: Colors.surfaceAlt,
     borderRadius: Radius.md,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
     borderWidth: 1,
-    borderColor: Colors.border,
   },
   meaningHeader: {
     flexDirection: 'row',
@@ -246,7 +250,6 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -259,24 +262,19 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: FontSizes.base,
     fontWeight: '600',
-    color: Colors.text.primary,
   },
   fieldLabel: {
     fontSize: FontSizes.sm,
     fontWeight: '600',
-    color: Colors.text.secondary,
     marginBottom: 4,
     marginTop: 8,
   },
   input: {
-    backgroundColor: Colors.surface,
     borderWidth: 1,
-    borderColor: Colors.border,
     borderRadius: Radius.sm,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
     fontSize: FontSizes.base,
-    color: Colors.text.primary,
     marginBottom: 4,
   },
   posPicker: {
@@ -291,28 +289,20 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
   },
-  posChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
+  posChipActive: {},
   posChipText: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     fontWeight: '500',
   },
   posChipTextActive: {
     color: '#fff',
   },
   sentenceBlock: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.sm,
     padding: Spacing.sm,
     marginTop: 8,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
   },
   sentenceHeader: {
     flexDirection: 'row',
@@ -324,7 +314,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: FontSizes.sm,
     fontWeight: '600',
-    color: Colors.primary,
   },
   addSubBtn: {
     flexDirection: 'row',
@@ -335,7 +324,6 @@ const styles = StyleSheet.create({
   },
   addSubBtnText: {
     fontSize: FontSizes.sm,
-    color: Colors.primary,
     fontWeight: '500',
   },
   addMeaningBtn: {
@@ -346,13 +334,11 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
     borderRadius: Radius.md,
     borderWidth: 2,
-    borderColor: Colors.primary,
     borderStyle: 'dashed',
     marginTop: 4,
   },
   addMeaningText: {
     fontSize: FontSizes.base,
-    color: Colors.primary,
     fontWeight: '600',
   },
 });

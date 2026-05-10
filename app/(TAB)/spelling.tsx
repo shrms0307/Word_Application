@@ -33,6 +33,7 @@ import {
   Spacing,
   StatusLabels,
 } from '../../src/constants/colors';
+import { useTheme } from '../../src/context/ThemeContext';
 import { MemorizationStatus, WordListItem } from '../../src/types';
 import { useTTS } from '../../src/hooks/useTTS';
 import { useSettings } from '../../src/hooks/useSettings';
@@ -40,6 +41,7 @@ import { useSettings } from '../../src/hooks/useSettings';
 export default function SpellingScreen() {
   const { settings } = useSettings();
   const { speak, isSpeaking } = useTTS(settings.ttsRate);
+  const { theme } = useTheme();
 
   const [words, setWords] = useState<WordListItem[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -125,14 +127,14 @@ export default function SpellingScreen() {
 
   if (words.length === 0) {
     return (
-      <SafeAreaView style={styles.safe} edges={['bottom']}>
+      <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
         <View style={styles.empty}>
-          <Ionicons name="pencil-outline" size={60} color={Colors.text.light} />
-          <Text style={styles.emptyTitle}>연습할 단어가 없습니다</Text>
-          <Text style={styles.emptySub}>먼저 단어장에 단어를 추가해 보세요.</Text>
+          <Ionicons name="pencil-outline" size={60} color={theme.text.light} />
+          <Text style={[styles.emptyTitle, { color: theme.text.secondary }]}>연습할 단어가 없습니다</Text>
+          <Text style={[styles.emptySub, { color: theme.text.light }]}>먼저 단어장에 단어를 추가해 보세요.</Text>
           {excludeMemorized && (
             <TouchableOpacity
-              style={styles.emptyBtn}
+              style={[styles.emptyBtn, { backgroundColor: theme.primary }]}
               onPress={() => setExcludeMemorized(false)}
             >
               <Text style={styles.emptyBtnText}>외운 단어 포함하기</Text>
@@ -144,7 +146,7 @@ export default function SpellingScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]} edges={['bottom']}>
       <KeyboardAvoidingView
         style={styles.kav}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -169,15 +171,15 @@ export default function SpellingScreen() {
               </Text>
             </View>
             <View style={styles.progressChip}>
-              <Text style={styles.progressText}>
+              <Text style={[styles.progressText, { color: theme.text.secondary }]}>
                 {currentIdx + 1} / {words.length}
               </Text>
             </View>
             <TouchableOpacity
-              style={styles.excludeBtn}
+              style={[styles.excludeBtn, { borderColor: theme.border, backgroundColor: theme.surface }]}
               onPress={() => setExcludeMemorized((v) => !v)}
             >
-              <Text style={styles.excludeBtnText}>
+              <Text style={[styles.excludeBtnText, { color: theme.text.secondary }]}>
                 {excludeMemorized ? '전체' : '미완성만'}
               </Text>
             </TouchableOpacity>
@@ -185,30 +187,30 @@ export default function SpellingScreen() {
 
           {/* 문제 카드 */}
           {current && (
-            <View style={styles.questionCard}>
+            <View style={[styles.questionCard, { backgroundColor: theme.surface }]}>
               {/* 한국어 뜻 표시 */}
-              <View style={styles.clueBg}>
+              <View style={[styles.clueBg, { backgroundColor: theme.primaryBg }]}>
                 {current.firstKoreanMeaning ? (
-                  <Text style={styles.clueKor}>{current.firstKoreanMeaning}</Text>
+                  <Text style={[styles.clueKor, { color: theme.text.primary }]}>{current.firstKoreanMeaning}</Text>
                 ) : (
-                  <Text style={styles.clueKor}>뜻 없음</Text>
+                  <Text style={[styles.clueKor, { color: theme.text.primary }]}>뜻 없음</Text>
                 )}
               </View>
 
-              {/* TTS 버튼 (뜻 듣기) */}
+              {/* TTS 버튼 */}
               <TouchableOpacity
                 style={styles.listenBtn}
                 onPress={() => speak(current.word)}
               >
-                <Ionicons name="volume-high" size={18} color={Colors.primary} />
-                <Text style={styles.listenBtnText}>단어 듣기</Text>
+                <Ionicons name="volume-high" size={18} color={theme.primary} />
+                <Text style={[styles.listenBtnText, { color: theme.primary }]}>단어 듣기</Text>
               </TouchableOpacity>
 
               {/* 힌트 */}
               {hint && (
-                <View style={styles.hintBox}>
+                <View style={[styles.hintBox, { backgroundColor: theme.isDark ? '#3A3000' : '#FFF9C4' }]}>
                   <Text style={styles.hintLabel}>힌트</Text>
-                  <Text style={styles.hintText}>{hint}</Text>
+                  <Text style={[styles.hintText, { color: theme.isDark ? '#FFE082' : '#5D4037' }]}>{hint}</Text>
                 </View>
               )}
             </View>
@@ -220,15 +222,14 @@ export default function SpellingScreen() {
               ref={inputRef}
               style={[
                 styles.spellingInput,
-                result &&
-                  (result.isCorrect
-                    ? styles.spellingInputCorrect
-                    : styles.spellingInputWrong),
+                { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text.primary },
+                result && result.isCorrect  && { borderColor: Colors.spelling.correct, backgroundColor: theme.isDark ? '#1B3A1B' : '#F1F8E9' },
+                result && !result.isCorrect && { borderColor: Colors.spelling.wrong,   backgroundColor: theme.isDark ? '#3A1B1B' : '#FFEBEE' },
               ]}
               value={input}
               onChangeText={setInput}
               placeholder="스펠링을 입력하세요"
-              placeholderTextColor={Colors.text.light}
+              placeholderTextColor={theme.text.light}
               autoCapitalize="none"
               autoCorrect={false}
               editable={!result}
@@ -242,7 +243,9 @@ export default function SpellingScreen() {
             <View
               style={[
                 styles.resultCard,
-                result.isCorrect ? styles.resultCorrect : styles.resultWrong,
+                result.isCorrect
+                  ? { backgroundColor: theme.isDark ? '#1B3A1B' : '#F1F8E9', borderColor: Colors.spelling.correct }
+                  : { backgroundColor: theme.isDark ? '#3A1B1B' : '#FFEBEE', borderColor: Colors.spelling.wrong },
               ]}
             >
               <View style={styles.resultHeader}>
@@ -263,7 +266,7 @@ export default function SpellingScreen() {
 
               {!result.isCorrect && current && (
                 <>
-                  <Text style={styles.correctWordLabel}>정답:</Text>
+                  <Text style={[styles.correctWordLabel, { color: theme.text.secondary }]}>정답:</Text>
                   <View style={styles.diffRow}>
                     {result.diffs.map((d, i) => (
                       <Text
@@ -288,7 +291,7 @@ export default function SpellingScreen() {
                       </Text>
                     ))}
                   </View>
-                  <Text style={styles.correctWord}>{current.word}</Text>
+                  <Text style={[styles.correctWord, { color: theme.text.primary }]}>{current.word}</Text>
                 </>
               )}
 
@@ -319,12 +322,22 @@ export default function SpellingScreen() {
           <View style={styles.actions}>
             {!result ? (
               <>
-                <TouchableOpacity style={styles.hintActionBtn} onPress={showHint}>
-                  <Ionicons name="bulb-outline" size={18} color={Colors.warning} />
-                  <Text style={styles.hintActionText}>힌트</Text>
+                <TouchableOpacity
+                  style={[styles.hintActionBtn, {
+                    borderColor: theme.warning,
+                    backgroundColor: theme.isDark ? '#2A2000' : '#FFF8E1',
+                  }]}
+                  onPress={showHint}
+                >
+                  <Ionicons name="bulb-outline" size={18} color={theme.warning} />
+                  <Text style={[styles.hintActionText, { color: theme.warning }]}>힌트</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  style={[styles.checkBtn, !input.trim() && styles.checkBtnDisabled]}
+                  style={[
+                    styles.checkBtn,
+                    { backgroundColor: theme.primary },
+                    !input.trim() && { backgroundColor: theme.border },
+                  ]}
                   onPress={checkAnswer}
                   disabled={!input.trim()}
                 >
@@ -332,7 +345,7 @@ export default function SpellingScreen() {
                 </TouchableOpacity>
               </>
             ) : (
-              <TouchableOpacity style={styles.nextBtn} onPress={nextWord}>
+              <TouchableOpacity style={[styles.nextBtn, { backgroundColor: theme.primary }]} onPress={nextWord}>
                 <Text style={styles.nextBtnText}>다음 단어</Text>
                 <Ionicons name="arrow-forward" size={18} color="#fff" />
               </TouchableOpacity>
@@ -347,7 +360,6 @@ export default function SpellingScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: Colors.background,
   },
   kav: { flex: 1 },
   scroll: { flex: 1 },
@@ -379,7 +391,6 @@ const styles = StyleSheet.create({
   },
   progressText: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
     fontWeight: '600',
   },
   excludeBtn: {
@@ -387,47 +398,18 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
   },
   excludeBtnText: {
     fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
     fontWeight: '600',
   },
   questionCard: {
-    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: Spacing.base,
     ...Shadow.md,
     gap: Spacing.sm,
   },
-  modeRow: {
-    flexDirection: 'row',
-    gap: 6,
-  },
-  modeBtn: {
-    flex: 1,
-    paddingVertical: 6,
-    borderRadius: Radius.sm,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    alignItems: 'center',
-  },
-  modeBtnActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  modeBtnText: {
-    fontSize: FontSizes.xs,
-    color: Colors.text.secondary,
-    fontWeight: '600',
-  },
-  modeBtnTextActive: {
-    color: '#fff',
-  },
   clueBg: {
-    backgroundColor: Colors.primaryBg,
     borderRadius: Radius.md,
     padding: Spacing.md,
     gap: 4,
@@ -435,20 +417,7 @@ const styles = StyleSheet.create({
   clueKor: {
     fontSize: FontSizes.xl,
     fontWeight: '700',
-    color: Colors.text.primary,
     textAlign: 'center',
-  },
-  clueEng: {
-    fontSize: FontSizes.base,
-    color: Colors.text.secondary,
-    textAlign: 'center',
-    fontStyle: 'italic',
-  },
-  cluePos: {
-    fontSize: FontSizes.sm,
-    color: Colors.text.light,
-    textAlign: 'center',
-    marginTop: 2,
   },
   listenBtn: {
     flexDirection: 'row',
@@ -458,11 +427,9 @@ const styles = StyleSheet.create({
   },
   listenBtnText: {
     fontSize: FontSizes.sm,
-    color: Colors.primary,
     fontWeight: '600',
   },
   hintBox: {
-    backgroundColor: '#FFF9C4',
     borderRadius: Radius.sm,
     padding: Spacing.sm,
     flexDirection: 'row',
@@ -476,45 +443,25 @@ const styles = StyleSheet.create({
   },
   hintText: {
     fontSize: FontSizes.base,
-    color: '#5D4037',
     fontWeight: '600',
     letterSpacing: 2,
   },
   inputWrap: {},
   spellingInput: {
-    backgroundColor: Colors.surface,
     borderWidth: 2,
-    borderColor: Colors.border,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.base,
     paddingVertical: Spacing.md,
     fontSize: FontSizes.xl,
-    color: Colors.text.primary,
     textAlign: 'center',
     fontWeight: '600',
     letterSpacing: 2,
-  },
-  spellingInputCorrect: {
-    borderColor: Colors.spelling.correct,
-    backgroundColor: '#F1F8E9',
-  },
-  spellingInputWrong: {
-    borderColor: Colors.spelling.wrong,
-    backgroundColor: '#FFEBEE',
   },
   resultCard: {
     borderRadius: Radius.lg,
     padding: Spacing.base,
     gap: 10,
     borderWidth: 1,
-  },
-  resultCorrect: {
-    backgroundColor: '#F1F8E9',
-    borderColor: Colors.spelling.correct,
-  },
-  resultWrong: {
-    backgroundColor: '#FFEBEE',
-    borderColor: Colors.spelling.wrong,
   },
   resultHeader: {
     flexDirection: 'row',
@@ -527,7 +474,6 @@ const styles = StyleSheet.create({
   },
   correctWordLabel: {
     fontSize: FontSizes.sm,
-    color: Colors.text.secondary,
   },
   diffRow: {
     flexDirection: 'row',
@@ -541,7 +487,6 @@ const styles = StyleSheet.create({
   correctWord: {
     fontSize: FontSizes.xl,
     fontWeight: '700',
-    color: Colors.text.primary,
     letterSpacing: 1,
   },
   statusBtns: {
@@ -575,12 +520,9 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: Colors.warning,
-    backgroundColor: '#FFF8E1',
   },
   hintActionText: {
     fontSize: FontSizes.base,
-    color: Colors.warning,
     fontWeight: '600',
   },
   checkBtn: {
@@ -589,10 +531,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: Spacing.md,
     borderRadius: Radius.md,
-    backgroundColor: Colors.primary,
-  },
-  checkBtnDisabled: {
-    backgroundColor: Colors.border,
   },
   checkBtnText: {
     fontSize: FontSizes.base,
@@ -607,7 +545,6 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: Spacing.md,
     borderRadius: Radius.md,
-    backgroundColor: Colors.primary,
   },
   nextBtnText: {
     fontSize: FontSizes.base,
@@ -624,11 +561,9 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: FontSizes.lg,
     fontWeight: '700',
-    color: Colors.text.secondary,
   },
   emptySub: {
     fontSize: FontSizes.base,
-    color: Colors.text.light,
     textAlign: 'center',
   },
   emptyBtn: {
@@ -636,7 +571,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: Radius.md,
-    backgroundColor: Colors.primary,
   },
   emptyBtnText: {
     color: '#fff',
